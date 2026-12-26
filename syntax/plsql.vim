@@ -90,10 +90,12 @@ syn match plsqlPseudo "$[$a-z][a-z0-9$_#]*"
 
 syn match plsqlReserved "\<\(CREATE\|THEN\|UPDATE\|INSERT\|SET\)\>"
 syn match plsqlKeyword "\<\(REPLACE\|PACKAGE\|FUNCTION\|PROCEDURE\|TYPE|BODY\|WHEN\|MATCHED\)\>"
+" UPDATE region normally ends on SET. It also ends on ';' or reserved tokens
+" that may follow UPDATE outside an UPDATE ... SET statement.
 syn region plsqlUpdate 
     \ matchgroup=plsqlReserved 
     \ start="\<UPDATE\>"
-    \ end="\<SET\>"
+    \ end="\<SET\>\|\<OF\>\|\<ON\>\|\<OR\>\|\<NOWAIT\>\|\<ANY\>\|;"
     \ contains=@plsqlIdentifiers
 syn match plsqlReserved "\<WHEN\_s\+\(NOT\_s\+\)\?MATCHED\_s\+THEN\_s\+\(UPDATE\|INSERT\)\(\_s\+SET\)\?"
 
