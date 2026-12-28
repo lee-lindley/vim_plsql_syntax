@@ -5,9 +5,10 @@
 " Previous Maintainer: C. Laurence Gonsalves (clgonsal@kami.com)
 " URL: https://github.com/lee-lindley/vim_plsql_syntax
 " Last Change: Dec 28, 2026   
-" History  Carsten Czarski (carsten dot czarski at oracle com)
-"               add handling for typical SQL*Plus commands (rem, start, host, set, etc)
-"               add error highlight for non-breaking space
+" History  Timon Crouzen (TimonC)
+"               report plsqlUpdate swallowing highlighting after UPDATE
+"               used outside UPDATE ... SET; contribute
+"               test/update_non_dml.sql regression tests (PR #6)
 "          Lee Lindley (lee dot lindley at gmail dot com)
 "               use get with default 0 instead of exists per Bram suggestion
 "               make procedure folding optional
@@ -16,6 +17,9 @@
 "               revised folding
 "               distinguish SQL*Plus SET from SQL SET so UPDATE highlighting
 "               is not swallowed by a plsqlUpdate region
+"          Carsten Czarski (carsten dot czarski at oracle com)
+"               add handling for typical SQL*Plus commands (rem, start, host, set, etc)
+"               add error highlight for non-breaking space
 "          Eugene Lysyonok (lysyonok at inbox ru)
 "               Added folding.
 "          Geoff Evans & Bill Pribyl (bill at plnet dot org)
