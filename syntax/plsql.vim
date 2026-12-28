@@ -4,7 +4,7 @@
 " Previous Maintainer: Jeff Lanzarotta (jefflanzarotta at yahoo dot com)
 " Previous Maintainer: C. Laurence Gonsalves (clgonsal@kami.com)
 " URL: https://github.com/lee-lindley/vim_plsql_syntax
-" Last Change: Sep 19, 2022   
+" Last Change: Dec 28, 2026   
 " History  Carsten Czarski (carsten dot czarski at oracle com)
 "               add handling for typical SQL*Plus commands (rem, start, host, set, etc)
 "               add error highlight for non-breaking space
@@ -14,6 +14,8 @@
 "               updated to 19c keywords. refined quoting. 
 "               separated reserved, non-reserved keywords and functions
 "               revised folding
+"               distinguish SQL*Plus SET from SQL SET so UPDATE highlighting
+"               is not swallowed by a plsqlUpdate region
 "          Eugene Lysyonok (lysyonok at inbox ru)
 "               Added folding.
 "          Geoff Evans & Bill Pribyl (bill at plnet dot org)
@@ -90,13 +92,6 @@ syn match plsqlPseudo "$[$a-z][a-z0-9$_#]*"
 
 syn match plsqlReserved "\<\(CREATE\|THEN\|UPDATE\|INSERT\|SET\)\>"
 syn match plsqlKeyword "\<\(REPLACE\|PACKAGE\|FUNCTION\|PROCEDURE\|TYPE|BODY\|WHEN\|MATCHED\)\>"
-" UPDATE region normally ends on SET. It also ends on ';' or reserved tokens
-" that may follow UPDATE outside an UPDATE ... SET statement.
-syn region plsqlUpdate 
-    \ matchgroup=plsqlReserved 
-    \ start="\<UPDATE\>"
-    \ end="\<SET\>\|\<OF\>\|\<ON\>\|\<OR\>\|\<NOWAIT\>\|\<ANY\>\|;"
-    \ contains=@plsqlIdentifiers
 syn match plsqlReserved "\<WHEN\_s\+\(NOT\_s\+\)\?MATCHED\_s\+THEN\_s\+\(UPDATE\|INSERT\)\(\_s\+SET\)\?"
 
 "
@@ -692,7 +687,15 @@ syn match plsqlCase "\<END\>\_s\+\<CASE\>"
 syn match plsqlCase "\<CASE\>"
 
 syn region plsqlSqlPlusCommentL start="^\(REM\)\( \|$\)" skip="\\$" end="$" keepend extend contains=@plsqlCommentGroup,plsqlSpaceError,plsqlIllegalSpace
-syn region plsqlSqlPlusCommand  start="^\(SET\|DEFINE\|PROMPT\|ACCEPT\|EXEC\|HOST\|SHOW\|VAR\|VARIABLE\|COL\|WHENEVER\|TIMING\)\( \|$\)" skip="\\$" end="$" keepend extend
+syn region plsqlSqlPlusCommand  start="^\(DEFINE\|PROMPT\|ACCEPT\|EXEC\|HOST\|SHOW\|VAR\|VARIABLE\|COL\|WHENEVER\|TIMING\)\( \|$\)" skip="\\$" end="$" keepend extend
+" SQL*Plus SET is split out so a column-0 SQL SET clause is not treated as a
+" SQL*Plus command. Exclude:
+"   SET (a, b) = ...
+"   SET TRANSACTION / CONSTRAINTS / ROLE
+"   SET col = ... , SET t.col = ... , SET "Quoted Col" = ...
+"   SET col <newline> = ...
+" Bare SET on its own line is SQL (UPDATE/MERGE), not SQL*Plus.
+syn region plsqlSqlPlusCommand  start="^SET\s\+\%((\|\<\(TRANSACTION\|CONSTRAINTS\|ROLE\)\>\|\%(\%([a-z][a-z0-9$_#]*\|\"\%([^\"]\|\"\"\)*\"\)\%(\.\%([a-z][a-z0-9$_#]*\|\"\%([^\"]\|\"\"\)*\"\)\)*\)\_s*=\)\@!" skip="\\$" end="$" keepend extend
 syn region plsqlSqlPlusRunFile  start="^\(@\|@@\)" skip="\\$" end="$" keepend extend
 
 if get(g:,"plsql_fold",0) == 1
@@ -701,8 +704,9 @@ if get(g:,"plsql_fold",0) == 1
     syn cluster plsqlProcedureGroup contains=plsqlProcedure
     syn cluster plsqlOnlyGroup contains=@plsqlProcedure,plsqlConditionalBlock,plsqlLoopBlock,plsqlBlock,plsqlCursor
 
+    " Do not treat SELECT ... FOR UPDATE as a DML UPDATE ... SET fold.
     syntax region plsqlUpdateSet
-        \ start="\(\<update\>\_s\+\(\<set\>\)\@![a-z][a-z0-9$_#]*\_s\+\(\(\<set\>\)\@![a-z][a-z0-9$_#]*\_s\+\)\?\)\|\(\<when\>\_s\+\<matched\>\_s\+\<then\>\_s\+\<update\>\_s\+\)\<set\>"
+        \ start="\(\(\<for\>\_s\+\)\@<!\<update\>\_s\+\(\<set\>\)\@![a-z][a-z0-9$_#]*\_s\+\(\(\<set\>\)\@![a-z][a-z0-9$_#]*\_s\+\)\?\)\|\(\<when\>\_s\+\<matched\>\_s\+\<then\>\_s\+\<update\>\_s\+\)\<set\>"
         \ end="\(\_s*\(;\|\<from\>\|\<where\>\|\<when\>\)\)\@="
         \ fold
         \ keepend 
