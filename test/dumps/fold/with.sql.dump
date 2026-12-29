@@ -1,0 +1,38 @@
+# PL/SQL syntax dump
+# input: with.sql
+# mode: fold
+# groups are syntax item names from synID(); colorschemes are not used
+# fold=N is foldlevel() with foldmethod=syntax from ftplugin/plsql.vim
+   1| fold=1| WITH{plsqlReserved} a{plsqlIdentifier} as{plsqlISAS} ({plsqlSymbol}
+   2| fold=1| select{plsqlReserved} *{plsqlOperator}
+   3| fold=1| from{plsqlReserved} hr{plsqlIdentifier} .{plsqlSymbol} employees{plsqlIdentifier}
+   4| fold=1| where{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral}
+   5| fold=1| ){plsqlSymbol}
+   6| fold=1| ,{plsqlSymbol} b{plsqlIdentifier} as{plsqlISAS} ({plsqlSymbol}
+   7| fold=1| select{plsqlReserved} *{plsqlOperator}
+   8| fold=1| from{plsqlReserved} hr{plsqlIdentifier} .{plsqlSymbol} departments{plsqlIdentifier}
+   9| fold=1| where{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral}
+  10| fold=1| ){plsqlSymbol} select{plsqlReserved} *{plsqlOperator}
+  11| fold=0| from{plsqlReserved} dual{plsqlIdentifier}
+  12| fold=0| ;{plsqlSymbol}
+  13| fold=1| WITH{plsqlReserved} a{plsqlIdentifier} as{plsqlISAS} ({plsqlSymbol}
+  14| fold=1| select{plsqlReserved} *{plsqlOperator}
+  15| fold=1| from{plsqlReserved} hr{plsqlIdentifier} .{plsqlSymbol} employees{plsqlIdentifier}
+  16| fold=1| where{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral}
+  17| fold=1| --{plsqlCommentL} notice{plsqlCommentL} it{plsqlCommentL} is{plsqlCommentL} all{plsqlCommentL} one{plsqlCommentL} big{plsqlCommentL} fold{plsqlCommentL} block{plsqlCommentL} with{plsqlCommentL} parens{plsqlCommentL} on{plsqlCommentL} same{plsqlCommentL} line{plsqlCommentL}
+  18| fold=1| ){plsqlSymbol} ,{plsqlSymbol} b{plsqlIdentifier} as{plsqlISAS} ({plsqlSymbol}
+  19| fold=1| select{plsqlReserved} *{plsqlOperator}
+  20| fold=1| from{plsqlReserved} hr{plsqlIdentifier} .{plsqlSymbol} departments{plsqlIdentifier}
+  21| fold=1| where{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral}
+  22| fold=1| ){plsqlSymbol} select{plsqlReserved} *{plsqlOperator}
+  23| fold=0| from{plsqlReserved} dual{plsqlIdentifier}
+  24| fold=0| ;{plsqlSymbol}
+  25| fold=0| SELECT{plsqlReserved} *{plsqlOperator} FROM{plsqlReserved}
+  26| fold=2| ({plsqlSymbol} SELECT{plsqlReserved}
+  27| fold=2| x{plsqlIdentifier} ,{plsqlSymbol} y{plsqlIdentifier} ,{plsqlSymbol} z{plsqlIdentifier}
+  28| fold=1| FROM{plsqlReserved} mytable{plsqlIdentifier}
+  29| fold=1| ){plsqlSymbol} a{plsqlIdentifier} ,{plsqlSymbol}
+  30| fold=2| ({plsqlSymbol} SELECT{plsqlReserved}
+  31| fold=2| x{plsqlIdentifier} ,{plsqlSymbol} y{plsqlIdentifier} ,{plsqlSymbol} z{plsqlIdentifier}
+  32| fold=1| FROM{plsqlReserved} mytable{plsqlIdentifier}
+  33| fold=1| ){plsqlSymbol} b{plsqlIdentifier}

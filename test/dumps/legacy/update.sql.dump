@@ -1,0 +1,69 @@
+# PL/SQL syntax dump
+# input: update.sql
+# mode: legacy
+# groups are syntax item names from synID(); colorschemes are not used
+   1| 
+   2| UPDATE{plsqlSQLKeyword} my_table{plsqlIdentifier}
+   3| SET{plsqlSQLKeyword} abc{plsqlIdentifier} ={plsqlOperator} xyz{plsqlIdentifier}
+   4| def{plsqlIdentifier} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlSQLKeyword} sysdate{plsqlSQLKeyword} FROM{plsqlSQLKeyword} dual{plsqlSQLKeyword} WHERE{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral} ){plsqlSymbol}
+   5| ghi{plsqlIdentifier} ={plsqlOperator} '{plsqlOperator} where;{plsqlStringLiteral} '{plsqlOperator}
+   6| ;{plsqlSymbol}
+   7| 
+   8| UPDATE{plsqlSQLKeyword} my_table{plsqlIdentifier} t{plsqlIdentifier}
+   9| SET{plsqlSQLKeyword} abc{plsqlIdentifier} ={plsqlOperator} xyz{plsqlIdentifier}
+  10| def{plsqlIdentifier} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlSQLKeyword} sysdate{plsqlSQLKeyword} FROM{plsqlSQLKeyword} dual{plsqlSQLKeyword} WHERE{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral} ){plsqlSymbol}
+  11| ghi{plsqlIdentifier} ={plsqlOperator} '{plsqlOperator} where;{plsqlStringLiteral} '{plsqlOperator}
+  12| WHERE{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 2{plsqlIntLiteral}
+  13| ;{plsqlSymbol}
+  14| 
+  15| MERGE{plsqlKeyword} INTO{plsqlSQLKeyword} my_table{plsqlIdentifier} t{plsqlIdentifier}
+  16| USING{plsqlKeyword} ({plsqlSymbol}
+  17| SELECT{plsqlSQLKeyword}
+  18| sysdate{plsqlSQLKeyword} as{plsqlISAS} xyz{plsqlIdentifier}
+  19| FROM{plsqlSQLKeyword} dual{plsqlSQLKeyword}
+  20| WHERE{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 2{plsqlIntLiteral}
+  21| ){plsqlSymbol} q{plsqlIdentifier}
+  22| ON{plsqlSQLKeyword} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ){plsqlSymbol}
+  23| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved} SET{plsqlReserved}
+  24| def{plsqlIdentifier} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlSQLKeyword} sysdate{plsqlSQLKeyword} FROM{plsqlSQLKeyword} dual{plsqlSQLKeyword} WHERE{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral} ){plsqlSymbol}
+  25| ghi{plsqlIdentifier} ={plsqlOperator} '{plsqlOperator}
+  26| where{plsqlStringLiteral}
+  27| ;{plsqlStringLiteral}
+  28| '{plsqlOperator}
+  29| ;{plsqlSymbol}
+  30| 
+  31| MERGE{plsqlKeyword} INTO{plsqlSQLKeyword} my_table{plsqlIdentifier} t{plsqlIdentifier}
+  32| USING{plsqlKeyword} ({plsqlSymbol}
+  33| SELECT{plsqlSQLKeyword}
+  34| sysdate{plsqlSQLKeyword} as{plsqlISAS} xyz{plsqlIdentifier}
+  35| FROM{plsqlSQLKeyword} dual{plsqlSQLKeyword}
+  36| WHERE{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 2{plsqlIntLiteral}
+  37| ){plsqlSymbol} q{plsqlIdentifier}
+  38| ON{plsqlSQLKeyword} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ){plsqlSymbol}
+  39| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved} SET{plsqlReserved}
+  40| def{plsqlIdentifier} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlSQLKeyword} sysdate{plsqlSQLKeyword} FROM{plsqlSQLKeyword} dual{plsqlSQLKeyword} WHERE{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral} ){plsqlSymbol}
+  41| ghi{plsqlIdentifier} ={plsqlOperator}
+  42| '{plsqlOperator} where;{plsqlStringLiteral} '{plsqlOperator}
+  43| WHERE{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 2{plsqlIntLiteral}
+  44| ;{plsqlSymbol}
+  45| 
+  46| MERGE{plsqlKeyword} INTO{plsqlSQLKeyword} my_table{plsqlIdentifier} t{plsqlIdentifier}
+  47| USING{plsqlKeyword} ({plsqlSymbol}
+  48| SELECT{plsqlSQLKeyword}
+  49| sysdate{plsqlSQLKeyword} as{plsqlISAS} xyz{plsqlIdentifier}
+  50| ,{plsqlSymbol} '{plsqlOperator} abc{plsqlStringLiteral} '{plsqlOperator} as{plsqlISAS} abc{plsqlIdentifier}
+  51| ,{plsqlSymbol} '{plsqlOperator} def{plsqlStringLiteral} '{plsqlOperator} as{plsqlISAS} def{plsqlIdentifier}
+  52| ,{plsqlSymbol} '{plsqlOperator} ghi{plsqlStringLiteral} '{plsqlOperator} as{plsqlISAS} ghi{plsqlIdentifier}
+  53| FROM{plsqlSQLKeyword} dual{plsqlSQLKeyword}
+  54| WHERE{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 2{plsqlIntLiteral}
+  55| ){plsqlSymbol} q{plsqlIdentifier}
+  56| ON{plsqlSQLKeyword} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ){plsqlSymbol}
+  57| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved} SET{plsqlReserved}
+  58| def{plsqlIdentifier} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlSQLKeyword} sysdate{plsqlSQLKeyword} FROM{plsqlSQLKeyword} dual{plsqlSQLKeyword} WHERE{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral} ){plsqlSymbol}
+  59| ghi{plsqlIdentifier} ={plsqlOperator} '{plsqlOperator} where;{plsqlStringLiteral} '{plsqlOperator}
+  60| WHEN{plsqlReserved} NOT{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} INSERT{plsqlReserved} ({plsqlSymbol}
+  61| abc{plsqlIdentifier} ,{plsqlSymbol} def{plsqlIdentifier} ,{plsqlSymbol} ghi{plsqlIdentifier} ,{plsqlSymbol} xyz{plsqlIdentifier}
+  62| ){plsqlSymbol} VALUES{plsqlSQLKeyword} ({plsqlSymbol}
+  63| abc{plsqlIdentifier} ,{plsqlSymbol} def{plsqlIdentifier} ,{plsqlSymbol} ghi{plsqlIdentifier} ,{plsqlSymbol} xyz{plsqlIdentifier}
+  64| ){plsqlSymbol}
+  65| ;{plsqlSymbol}

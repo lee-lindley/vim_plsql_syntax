@@ -31,6 +31,7 @@ Repository includes
     - [New PL/SQL syntax file using legacy setting with *ron.vim* color file](#new-plsql-syntax-file-using-legacy-setting-with-ronvim-color-file)
     - [Screenshot Demonstrating Fold Column](#screenshot-demonstrating-fold-column)
 - [Installation](#installation)
+- [Tests](#tests)
 
 
 ## plsql.vim syntax file
@@ -249,6 +250,16 @@ The file used to produce this screenshot is *select_fold.sql* in the *test* fold
 | Screenshot 11 - Fold Demonstration|
 |:--:|
 | ![screenshot_select_fold.gif](images/screenshot_select_fold.gif) |
+
+## Tests
+
+Regression tests for the syntax and ftplugin files live in the *test* folder.
+See [test/README.md](test/README.md) for how to run them, how to update the
+golden dumps, and how CI uses the `syntax-tests` check.
+
+```bash
+bash test/run_tests.sh
+```
 
 ## Installation
 
