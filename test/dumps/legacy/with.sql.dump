@@ -1,0 +1,37 @@
+# PL/SQL syntax dump
+# input: with.sql
+# mode: legacy
+# groups are syntax item names from synID(); colorschemes are not used
+   1| WITH{plsqlSQLKeyword} a{plsqlIdentifier} as{plsqlISAS} ({plsqlSymbol}
+   2| select{plsqlSQLKeyword} *{plsqlOperator}
+   3| from{plsqlSQLKeyword} hr{plsqlIdentifier} .{plsqlSymbol} employees{plsqlIdentifier}
+   4| where{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral}
+   5| ){plsqlSymbol}
+   6| ,{plsqlSymbol} b{plsqlIdentifier} as{plsqlISAS} ({plsqlSymbol}
+   7| select{plsqlSQLKeyword} *{plsqlOperator}
+   8| from{plsqlSQLKeyword} hr{plsqlIdentifier} .{plsqlSymbol} departments{plsqlIdentifier}
+   9| where{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral}
+  10| ){plsqlSymbol} select{plsqlSQLKeyword} *{plsqlOperator}
+  11| from{plsqlSQLKeyword} dual{plsqlSQLKeyword}
+  12| ;{plsqlSymbol}
+  13| WITH{plsqlSQLKeyword} a{plsqlIdentifier} as{plsqlISAS} ({plsqlSymbol}
+  14| select{plsqlSQLKeyword} *{plsqlOperator}
+  15| from{plsqlSQLKeyword} hr{plsqlIdentifier} .{plsqlSymbol} employees{plsqlIdentifier}
+  16| where{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral}
+  17| --{plsqlCommentL} notice{plsqlCommentL} it{plsqlCommentL} is{plsqlCommentL} all{plsqlCommentL} one{plsqlCommentL} big{plsqlCommentL} fold{plsqlCommentL} block{plsqlCommentL} with{plsqlCommentL} parens{plsqlCommentL} on{plsqlCommentL} same{plsqlCommentL} line{plsqlCommentL}
+  18| ){plsqlSymbol} ,{plsqlSymbol} b{plsqlIdentifier} as{plsqlISAS} ({plsqlSymbol}
+  19| select{plsqlSQLKeyword} *{plsqlOperator}
+  20| from{plsqlSQLKeyword} hr{plsqlIdentifier} .{plsqlSymbol} departments{plsqlIdentifier}
+  21| where{plsqlSQLKeyword} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral}
+  22| ){plsqlSymbol} select{plsqlSQLKeyword} *{plsqlOperator}
+  23| from{plsqlSQLKeyword} dual{plsqlSQLKeyword}
+  24| ;{plsqlSymbol}
+  25| SELECT{plsqlSQLKeyword} *{plsqlOperator} FROM{plsqlSQLKeyword}
+  26| ({plsqlSymbol} SELECT{plsqlSQLKeyword}
+  27| x{plsqlIdentifier} ,{plsqlSymbol} y{plsqlIdentifier} ,{plsqlSymbol} z{plsqlIdentifier}
+  28| FROM{plsqlSQLKeyword} mytable{plsqlIdentifier}
+  29| ){plsqlSymbol} a{plsqlIdentifier} ,{plsqlSymbol}
+  30| ({plsqlSymbol} SELECT{plsqlSQLKeyword}
+  31| x{plsqlIdentifier} ,{plsqlSymbol} y{plsqlIdentifier} ,{plsqlSymbol} z{plsqlIdentifier}
+  32| FROM{plsqlSQLKeyword} mytable{plsqlIdentifier}
+  33| ){plsqlSymbol} b{plsqlIdentifier}

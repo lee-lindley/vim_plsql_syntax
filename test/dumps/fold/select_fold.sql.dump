@@ -1,0 +1,116 @@
+# PL/SQL syntax dump
+# input: select_fold.sql
+# mode: fold
+# groups are syntax item names from synID(); colorschemes are not used
+# fold=N is foldlevel() with foldmethod=syntax from ftplugin/plsql.vim
+   1| fold=0| $if{plsqlPseudo} $$have_hr_schema_select{plsqlPseudo} $then{plsqlPseudo}
+   2| fold=1| FUNCTION{plsqlKeyword} test0{plsqlIdentifier} RETURN{plsqlKeyword} BLOB{plsqlStorage}
+   3| fold=1| IS{plsqlISAS}
+   4| fold=1| v_src{plsqlIdentifier} SYS_REFCURSOR{plsqlStorage} ;{plsqlSymbol}
+   5| fold=1| v_blob{plsqlIdentifier} BLOB{plsqlStorage} ;{plsqlSymbol}
+   6| fold=1| v_widths{plsqlIdentifier} PdfGen{plsqlIdentifier} .{plsqlSymbol} t_col_widths{plsqlIdentifier} ;{plsqlSymbol}
+   7| fold=1| v_headers{plsqlIdentifier} PdfGen{plsqlIdentifier} .{plsqlSymbol} t_col_headers{plsqlIdentifier} ;{plsqlSymbol}
+   8| fold=1| v_formats{plsqlIdentifier} PdfGen{plsqlIdentifier} .{plsqlSymbol} t_col_headers{plsqlIdentifier} ;{plsqlSymbol}
+   9| fold=2| FUNCTION{plsqlKeyword} get_src{plsqlIdentifier} RETURN{plsqlKeyword} SYS_REFCURSOR{plsqlStorage} IS{plsqlISAS}
+  10| fold=2| l_src{plsqlIdentifier} SYS_REFCURSOR{plsqlStorage} ;{plsqlSymbol}
+  11| fold=2| BEGIN{plsqlBEGIN}
+  12| fold=2| OPEN{plsqlKeyword} l_src{plsqlIdentifier} FOR{plsqlRepeat}
+  13| fold=3| WITH{plsqlReserved} a{plsqlIdentifier} AS{plsqlISAS} ({plsqlSymbol}
+  14| fold=4| SELECT{plsqlReserved} e{plsqlIdentifier} .{plsqlSymbol} employee_id{plsqlIdentifier} ,{plsqlSymbol} e{plsqlIdentifier} .{plsqlSymbol} last_name{plsqlIdentifier} ,{plsqlSymbol} e{plsqlIdentifier} .{plsqlSymbol} first_name{plsqlIdentifier} ,{plsqlSymbol} d{plsqlIdentifier} .{plsqlSymbol} department_name{plsqlIdentifier}
+  15| fold=4| ,{plsqlSymbol} SUM{plsqlFunction} ({plsqlSymbol} salary{plsqlIdentifier} ){plsqlSymbol} AS{plsqlISAS} salary{plsqlIdentifier} --{plsqlCommentL} emulate{plsqlCommentL} sqplus{plsqlCommentL} COMPUTE{plsqlCommentL} SUM{plsqlCommentL}
+  16| fold=3| FROM{plsqlReserved} hr{plsqlIdentifier} .{plsqlSymbol} employees{plsqlIdentifier} e{plsqlIdentifier}
+  17| fold=3| INNER{plsqlKeyword} JOIN{plsqlKeyword} hr{plsqlIdentifier} .{plsqlSymbol} departments{plsqlIdentifier} d{plsqlIdentifier}
+  18| fold=3| ON{plsqlReserved} d{plsqlIdentifier} .{plsqlSymbol} department_id{plsqlIdentifier} ={plsqlOperator} e{plsqlIdentifier} .{plsqlSymbol} department_id{plsqlIdentifier}
+  19| fold=4| GROUP{plsqlReserved} BY{plsqlReserved} GROUPING{plsqlFunction} SETS{plsqlKeyword} ({plsqlSymbol}
+  20| fold=4| --{plsqlCommentL} seemingly{plsqlCommentL} useless{plsqlCommentL} SUM{plsqlCommentL} on{plsqlCommentL} single{plsqlCommentL} record,{plsqlCommentL}
+  21| fold=4| --{plsqlCommentL} but{plsqlCommentL} required{plsqlCommentL} to{plsqlCommentL} get{plsqlCommentL} detail{plsqlCommentL} records{plsqlCommentL}
+  22| fold=4| --{plsqlCommentL} in{plsqlCommentL} same{plsqlCommentL} query{plsqlCommentL} as{plsqlCommentL} the{plsqlCommentL} subtotal{plsqlCommentL} and{plsqlCommentL} total{plsqlCommentL} aggregates{plsqlCommentL}
+  23| fold=4| ({plsqlSymbol} e{plsqlIdentifier} .{plsqlSymbol} employee_id{plsqlIdentifier} ,{plsqlSymbol} e{plsqlIdentifier} .{plsqlSymbol} last_name{plsqlIdentifier} ,{plsqlSymbol} e{plsqlIdentifier} .{plsqlSymbol} first_name{plsqlIdentifier} ,{plsqlSymbol} d{plsqlIdentifier} .{plsqlSymbol} department_name{plsqlIdentifier} ){plsqlSymbol}
+  24| fold=4| ,({plsqlSymbol} d{plsqlIdentifier} .{plsqlSymbol} department_name{plsqlIdentifier} ){plsqlSymbol} --{plsqlCommentL} sqlplus{plsqlCommentL} COMPUTE{plsqlCommentL} SUM{plsqlCommentL} of{plsqlCommentL} salary{plsqlCommentL} ON{plsqlCommentL} department_name{plsqlCommentL}
+  25| fold=4| ,(){plsqlSymbol} --{plsqlCommentL} sqlplus{plsqlCommentL} COMPUTE{plsqlCommentL} SUM{plsqlCommentL} of{plsqlCommentL} salary{plsqlCommentL} ON{plsqlCommentL} report{plsqlCommentL} -{plsqlCommentL} the{plsqlCommentL} grand{plsqlCommentL} total{plsqlCommentL}
+  26| fold=4| ){plsqlSymbol}
+  27| fold=3| ){plsqlSymbol}
+  28| fold=3| SELECT{plsqlReserved} employee_id{plsqlIdentifier}
+  29| fold=4| /*{plsqlComment} NULL{plsqlComment} last_name{plsqlComment} indicates{plsqlComment} an{plsqlComment} aggregate{plsqlComment} result.{plsqlComment}
+  30| fold=4| NULL{plsqlComment} department_name{plsqlComment} indicates{plsqlComment} it{plsqlComment} was{plsqlComment} the{plsqlComment} grand{plsqlComment} total{plsqlComment}
+  31| fold=4| Similar{plsqlComment} to{plsqlComment} the{plsqlComment} LABEL{plsqlComment} on{plsqlComment} COMPUTE{plsqlComment} SUM*/{plsqlComment}
+  32| fold=5| ,{plsqlSymbol} NVL{plsqlFunction} ({plsqlSymbol} last_name{plsqlIdentifier} ,{plsqlSymbol} CASE{plsqlCase} WHEN{plsqlKeyword} department_name{plsqlIdentifier} IS{plsqlISAS} NULL{plsqlBooleanLiteral}
+  33| fold=5| THEN{plsqlReserved} LPAD{plsqlFunction} ({plsqlSymbol} '{plsqlOperator} GRAND{plsqlStringLiteral} TOTAL:{plsqlStringLiteral} '{plsqlOperator} ,{plsqlSymbol} 25{plsqlIntLiteral} ){plsqlSymbol}
+  34| fold=5| ELSE{plsqlConditional} LPAD{plsqlFunction} ({plsqlSymbol} '{plsqlOperator} DEPT{plsqlStringLiteral} TOTAL:{plsqlStringLiteral} '{plsqlOperator} ,{plsqlSymbol} 25{plsqlIntLiteral} ){plsqlSymbol}
+  35| fold=5| END{plsqlEND}
+  36| fold=4| ){plsqlSymbol} AS{plsqlISAS} last_name{plsqlIdentifier}
+  37| fold=4| ,({plsqlSymbol}
+  38| fold=5| select{plsqlReserved}
+  39| fold=5| sysdate{plsqlFunction}
+  40| fold=4| from{plsqlReserved}
+  41| fold=4| dual{plsqlIdentifier}
+  42| fold=4| ){plsqlSymbol} as{plsqlISAS} sd{plsqlIdentifier}
+  43| fold=3| ,{plsqlSymbol} first_name{plsqlIdentifier} ,{plsqlSymbol} department_name{plsqlIdentifier} ,{plsqlSymbol} salary{plsqlIdentifier}
+  44| fold=2| FROM{plsqlReserved} a{plsqlIdentifier}
+  45| fold=2| ORDER{plsqlReserved} BY{plsqlReserved} department_name{plsqlIdentifier} NULLS{plsqlKeyword} LAST{plsqlKeyword} --{plsqlCommentL} to{plsqlCommentL} get{plsqlCommentL} the{plsqlCommentL} aggregates{plsqlCommentL} after{plsqlCommentL} detail{plsqlCommentL}
+  46| fold=2| ,{plsqlSymbol} a{plsqlIdentifier} .{plsqlSymbol} last_name{plsqlIdentifier} NULLS{plsqlKeyword} LAST{plsqlKeyword} --{plsqlCommentL} notice{plsqlCommentL} based{plsqlCommentL} on{plsqlCommentL} FROM{plsqlCommentL} column{plsqlCommentL} value,{plsqlCommentL} not{plsqlCommentL} the{plsqlCommentL} one{plsqlCommentL} we{plsqlCommentL} munged{plsqlCommentL} in{plsqlCommentL} resultset{plsqlCommentL}
+  47| fold=2| ,{plsqlSymbol} first_name{plsqlIdentifier}
+  48| fold=2| ;{plsqlSymbol}
+  49| fold=2| RETURN{plsqlKeyword} l_src{plsqlIdentifier} ;{plsqlSymbol}
+  50| fold=2| END{plsqlEND} get_src{plsqlIdentifier} ;{plsqlSymbol}
+  51| fold=1| BEGIN{plsqlBEGIN}
+  52| fold=1| --{plsqlCommentL} Similar{plsqlCommentL} to{plsqlCommentL} the{plsqlCommentL} sqlplus{plsqlCommentL} COLUMN{plsqlCommentL} HEADING{plsqlCommentL} commands{plsqlCommentL}
+  53| fold=1| v_headers{plsqlIdentifier} ({plsqlSymbol} 1{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} '{plsqlOperator} Employee{plsqlStringLiteral} ID{plsqlStringLiteral} '{plsqlOperator} ;{plsqlSymbol}
+  54| fold=1| v_widths{plsqlIdentifier} ({plsqlSymbol} 1{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} 11{plsqlIntLiteral} ;{plsqlSymbol}
+  55| fold=1| v_headers{plsqlIdentifier} ({plsqlSymbol} 2{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} '{plsqlOperator} Last{plsqlStringLiteral} Name{plsqlStringLiteral} '{plsqlOperator} ;{plsqlSymbol}
+  56| fold=1| v_widths{plsqlIdentifier} ({plsqlSymbol} 2{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} 25{plsqlIntLiteral} ;{plsqlSymbol}
+  57| fold=1| v_headers{plsqlIdentifier} ({plsqlSymbol} 3{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} '{plsqlOperator} First{plsqlStringLiteral} Name{plsqlStringLiteral} '{plsqlOperator} ;{plsqlSymbol}
+  58| fold=1| v_widths{plsqlIdentifier} ({plsqlSymbol} 3{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} 20{plsqlIntLiteral} ;{plsqlSymbol}
+  59| fold=1| --{plsqlCommentL} will{plsqlCommentL} not{plsqlCommentL} print{plsqlCommentL} this{plsqlCommentL} column,{plsqlCommentL}
+  60| fold=1| --{plsqlCommentL} just{plsqlCommentL} capture{plsqlCommentL} it{plsqlCommentL} for{plsqlCommentL} column{plsqlCommentL} page{plsqlCommentL} break{plsqlCommentL}
+  61| fold=1| v_headers{plsqlIdentifier} ({plsqlSymbol} 4{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} NULL{plsqlBooleanLiteral} ;{plsqlSymbol} --'Department{plsqlCommentL} Name'{plsqlCommentL}
+  62| fold=1| v_widths{plsqlIdentifier} ({plsqlSymbol} 4{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} 0{plsqlIntLiteral} ;{plsqlSymbol} --{plsqlCommentL} sqlplus{plsqlCommentL} COLUMN{plsqlCommentL} NOPRINT{plsqlCommentL}
+  63| fold=1| v_headers{plsqlIdentifier} ({plsqlSymbol} 5{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} '{plsqlOperator} Salary{plsqlStringLiteral} '{plsqlOperator} ;{plsqlSymbol}
+  64| fold=1| v_widths{plsqlIdentifier} ({plsqlSymbol} 5{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} 16{plsqlIntLiteral} ;{plsqlSymbol}
+  65| fold=1| --{plsqlCommentL} override{plsqlCommentL} default{plsqlCommentL} number{plsqlCommentL} format{plsqlCommentL} for{plsqlCommentL} this{plsqlCommentL} column{plsqlCommentL}
+  66| fold=1| v_formats{plsqlIdentifier} ({plsqlSymbol} 5{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} '{plsqlOperator} $999,999,999.99{plsqlStringLiteral} '{plsqlOperator} ;{plsqlSymbol}
+  67| fold=1| --{plsqlCommentL}
+  68| fold=1| PdfGen{plsqlIdentifier} .{plsqlSymbol} init{plsqlIdentifier} ;{plsqlSymbol}
+  69| fold=2| PdfGen{plsqlIdentifier} .{plsqlSymbol} set_page_format{plsqlIdentifier} ({plsqlSymbol}
+  70| fold=2| p_format{plsqlIdentifier} =>{plsqlOperator} '{plsqlOperator} LETTER{plsqlStringLiteral} '{plsqlOperator}
+  71| fold=2| ,{plsqlSymbol} p_orientation{plsqlIdentifier} =>{plsqlOperator} '{plsqlOperator} PORTRAIT{plsqlStringLiteral} '{plsqlOperator}
+  72| fold=2| ,{plsqlSymbol} p_top_margin{plsqlIdentifier} =>{plsqlOperator} 1{plsqlIntLiteral}
+  73| fold=2| ,{plsqlSymbol} p_bottom_margin{plsqlIdentifier} =>{plsqlOperator} 1{plsqlIntLiteral}
+  74| fold=2| ,{plsqlSymbol} p_left_margin{plsqlIdentifier} =>{plsqlOperator} 0.75{plsqlFloatLiteral}
+  75| fold=2| ,{plsqlSymbol} p_right_margin{plsqlIdentifier} =>{plsqlOperator} 0.75{plsqlFloatLiteral}
+  76| fold=2| );{plsqlSymbol}
+  77| fold=1| PdfGen{plsqlIdentifier} .{plsqlSymbol} set_footer{plsqlIdentifier} ;{plsqlSymbol} --{plsqlCommentL} 'Page{plsqlCommentL} #PAGE_NR#{plsqlCommentL} of{plsqlCommentL} "PAGE_COUNT#'{plsqlCommentL} is{plsqlCommentL} the{plsqlCommentL} default{plsqlCommentL}
+  78| fold=1| --{plsqlCommentL} sqlplus{plsqlCommentL} TITLE{plsqlCommentL} command{plsqlCommentL}
+  79| fold=2| PdfGen{plsqlIdentifier} .{plsqlSymbol} set_header{plsqlIdentifier} ({plsqlSymbol}
+  80| fold=2| p_txt{plsqlIdentifier} =>{plsqlOperator} '{plsqlOperator} Employee{plsqlStringLiteral} Salary{plsqlStringLiteral} Report{plsqlStringLiteral} '{plsqlOperator}
+  81| fold=2| ,{plsqlSymbol} p_font_family{plsqlIdentifier} =>{plsqlOperator} '{plsqlOperator} helvetica{plsqlStringLiteral} '{plsqlOperator}
+  82| fold=2| ,{plsqlSymbol} p_style{plsqlIdentifier} =>{plsqlOperator} '{plsqlOperator} b{plsqlStringLiteral} '{plsqlOperator}
+  83| fold=2| ,{plsqlSymbol} p_fontsize_pt{plsqlIdentifier} =>{plsqlOperator} 16{plsqlIntLiteral}
+  84| fold=2| ,{plsqlSymbol} p_centered{plsqlIdentifier} =>{plsqlOperator} TRUE{plsqlBooleanLiteral}
+  85| fold=2| ,{plsqlSymbol} p_txt_2{plsqlIdentifier} =>{plsqlOperator} '{plsqlOperator} Department:{plsqlStringLiteral} !PAGE_VAL#{plsqlStringLiteral} '{plsqlOperator}
+  86| fold=2| ,{plsqlSymbol} p_fontsize_pt_2{plsqlIdentifier} =>{plsqlOperator} 12{plsqlIntLiteral}
+  87| fold=2| ,{plsqlSymbol} p_centered_2{plsqlIdentifier} =>{plsqlOperator} FALSE{plsqlBooleanLiteral} --{plsqlCommentL} left{plsqlCommentL} align{plsqlCommentL}
+  88| fold=2| );{plsqlSymbol}
+  89| fold=1| --{plsqlCommentL}
+  90| fold=1| as_pdf3{plsqlIdentifier} .{plsqlSymbol} set_font{plsqlIdentifier} ({plsqlSymbol} '{plsqlOperator} courier{plsqlStringLiteral} '{plsqlOperator} ,{plsqlSymbol} '{plsqlOperator} n{plsqlStringLiteral} '{plsqlOperator} ,{plsqlSymbol} 10{plsqlIntLiteral} );{plsqlSymbol}
+  91| fold=1| v_src{plsqlIdentifier} :={plsqlOperator} get_src{plsqlIdentifier} ;{plsqlSymbol} --{plsqlCommentL} open{plsqlCommentL} the{plsqlCommentL} query{plsqlCommentL} cursor{plsqlCommentL}
+  92| fold=2| PdfGen{plsqlIdentifier} .{plsqlSymbol} refcursor2table{plsqlIdentifier} ({plsqlSymbol}
+  93| fold=2| p_src{plsqlIdentifier} =>{plsqlOperator} v_src{plsqlIdentifier}
+  94| fold=2| ,{plsqlSymbol} p_widths{plsqlIdentifier} =>{plsqlOperator} v_widths{plsqlIdentifier}
+  95| fold=2| ,{plsqlSymbol} p_headers{plsqlIdentifier} =>{plsqlOperator} v_headers{plsqlIdentifier}
+  96| fold=2| ,{plsqlSymbol} p_formats{plsqlIdentifier} =>{plsqlOperator} v_formats{plsqlIdentifier}
+  97| fold=2| ,{plsqlSymbol} p_bold_headers{plsqlIdentifier} =>{plsqlOperator} TRUE{plsqlBooleanLiteral} --{plsqlCommentL} also{plsqlCommentL} light{plsqlCommentL} gray{plsqlCommentL} background{plsqlCommentL} on{plsqlCommentL} headers{plsqlCommentL}
+  98| fold=2| ,{plsqlSymbol} p_char_widths_conversion{plsqlIdentifier} =>{plsqlOperator} TRUE{plsqlBooleanLiteral}
+  99| fold=2| ,{plsqlSymbol} p_break_col{plsqlIdentifier} =>{plsqlOperator} 4{plsqlIntLiteral} --{plsqlCommentL} sqlplus{plsqlCommentL} BREAK{plsqlCommentL} ON{plsqlCommentL} column{plsqlCommentL}
+ 100| fold=2| ,{plsqlSymbol} p_grid_lines{plsqlIdentifier} =>{plsqlOperator} FALSE{plsqlBooleanLiteral}
+ 101| fold=2| );{plsqlSymbol}
+ 102| fold=1| v_blob{plsqlIdentifier} :={plsqlOperator} PdfGen{plsqlIdentifier} .{plsqlSymbol} get_pdf{plsqlIdentifier} ;{plsqlSymbol}
+ 103| fold=1| BEGIN{plsqlBEGIN}
+ 104| fold=1| CLOSE{plsqlKeyword} v_src{plsqlIdentifier} ;{plsqlSymbol} --{plsqlCommentL} likely{plsqlCommentL} redundant,{plsqlCommentL} but{plsqlCommentL} paranoid{plsqlCommentL} is{plsqlCommentL} good{plsqlCommentL}
+ 105| fold=1| EXCEPTION{plsqlKeyword} WHEN{plsqlKeyword} invalid_cursor{plsqlException} THEN{plsqlReserved} NULL{plsqlBooleanLiteral} ;{plsqlSymbol}
+ 106| fold=1| END{plsqlEND} ;{plsqlSymbol}
+ 107| fold=1| --{plsqlCommentL} can{plsqlCommentL} insert{plsqlCommentL} into{plsqlCommentL} a{plsqlCommentL} table{plsqlCommentL} or{plsqlCommentL} add{plsqlCommentL} to{plsqlCommentL} a{plsqlCommentL} zip{plsqlCommentL} archive{plsqlCommentL} blob{plsqlCommentL} or{plsqlCommentL} attach{plsqlCommentL} to{plsqlCommentL} an{plsqlCommentL} email{plsqlCommentL}
+ 108| fold=1| RETURN{plsqlKeyword} v_blob{plsqlIdentifier} ;{plsqlSymbol}
+ 109| fold=1| END{plsqlEND} test0{plsqlIdentifier} ;{plsqlSymbol}
+ 110| fold=0| $end{plsqlPseudo}
+ 111| fold=0| 

@@ -1,0 +1,15 @@
+# Golden dumps and test inputs must stay LF so Git Bash on Windows and CI
+# compare the same bytes. The owner develops with core.filemode false.
+* text=auto
+
+*.sh text eol=lf
+*.vim text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.sql text eol=lf
+*.pls text eol=lf
+*.dump text eol=lf
+
+test/** text eol=lf
+test/dumps/** text eol=lf

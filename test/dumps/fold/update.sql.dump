@@ -1,0 +1,70 @@
+# PL/SQL syntax dump
+# input: update.sql
+# mode: fold
+# groups are syntax item names from synID(); colorschemes are not used
+# fold=N is foldlevel() with foldmethod=syntax from ftplugin/plsql.vim
+   1| fold=0| 
+   2| fold=1| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+   3| fold=1| SET{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} xyz{plsqlIdentifier}
+   4| fold=1| def{plsqlIdentifier} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlReserved} sysdate{plsqlFunction} FROM{plsqlReserved} dual{plsqlIdentifier} WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral} ){plsqlSymbol}
+   5| fold=1| ghi{plsqlIdentifier} ={plsqlOperator} '{plsqlOperator} where;{plsqlStringLiteral} '{plsqlOperator}
+   6| fold=0| ;{plsqlSymbol}
+   7| fold=0| 
+   8| fold=1| UPDATE{plsqlReserved} my_table{plsqlIdentifier} t{plsqlIdentifier}
+   9| fold=1| SET{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} xyz{plsqlIdentifier}
+  10| fold=1| def{plsqlIdentifier} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlReserved} sysdate{plsqlFunction} FROM{plsqlReserved} dual{plsqlIdentifier} WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral} ){plsqlSymbol}
+  11| fold=1| ghi{plsqlIdentifier} ={plsqlOperator} '{plsqlOperator} where;{plsqlStringLiteral} '{plsqlOperator}
+  12| fold=0| WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 2{plsqlIntLiteral}
+  13| fold=0| ;{plsqlSymbol}
+  14| fold=0| 
+  15| fold=0| MERGE{plsqlKeyword} INTO{plsqlReserved} my_table{plsqlIdentifier} t{plsqlIdentifier}
+  16| fold=1| USING{plsqlKeyword} ({plsqlSymbol}
+  17| fold=2| SELECT{plsqlReserved}
+  18| fold=2| sysdate{plsqlFunction} as{plsqlISAS} xyz{plsqlIdentifier}
+  19| fold=1| FROM{plsqlReserved} dual{plsqlIdentifier}
+  20| fold=1| WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 2{plsqlIntLiteral}
+  21| fold=1| ){plsqlSymbol} q{plsqlIdentifier}
+  22| fold=0| ON{plsqlReserved} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ){plsqlSymbol}
+  23| fold=1| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved} SET{plsqlReserved}
+  24| fold=1| def{plsqlIdentifier} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlReserved} sysdate{plsqlFunction} FROM{plsqlReserved} dual{plsqlIdentifier} WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral} ){plsqlSymbol}
+  25| fold=2| ghi{plsqlIdentifier} ={plsqlOperator} '{plsqlOperator}
+  26| fold=2| where{plsqlStringLiteral}
+  27| fold=2| ;{plsqlStringLiteral}
+  28| fold=2| '{plsqlOperator}
+  29| fold=0| ;{plsqlSymbol}
+  30| fold=0| 
+  31| fold=0| MERGE{plsqlKeyword} INTO{plsqlReserved} my_table{plsqlIdentifier} t{plsqlIdentifier}
+  32| fold=1| USING{plsqlKeyword} ({plsqlSymbol}
+  33| fold=2| SELECT{plsqlReserved}
+  34| fold=2| sysdate{plsqlFunction} as{plsqlISAS} xyz{plsqlIdentifier}
+  35| fold=1| FROM{plsqlReserved} dual{plsqlIdentifier}
+  36| fold=1| WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 2{plsqlIntLiteral}
+  37| fold=1| ){plsqlSymbol} q{plsqlIdentifier}
+  38| fold=0| ON{plsqlReserved} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ){plsqlSymbol}
+  39| fold=1| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved} SET{plsqlReserved}
+  40| fold=1| def{plsqlIdentifier} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlReserved} sysdate{plsqlFunction} FROM{plsqlReserved} dual{plsqlIdentifier} WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral} ){plsqlSymbol}
+  41| fold=1| ghi{plsqlIdentifier} ={plsqlOperator}
+  42| fold=1| '{plsqlOperator} where;{plsqlStringLiteral} '{plsqlOperator}
+  43| fold=0| WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 2{plsqlIntLiteral}
+  44| fold=0| ;{plsqlSymbol}
+  45| fold=0| 
+  46| fold=0| MERGE{plsqlKeyword} INTO{plsqlReserved} my_table{plsqlIdentifier} t{plsqlIdentifier}
+  47| fold=1| USING{plsqlKeyword} ({plsqlSymbol}
+  48| fold=2| SELECT{plsqlReserved}
+  49| fold=2| sysdate{plsqlFunction} as{plsqlISAS} xyz{plsqlIdentifier}
+  50| fold=2| ,{plsqlSymbol} '{plsqlOperator} abc{plsqlStringLiteral} '{plsqlOperator} as{plsqlISAS} abc{plsqlIdentifier}
+  51| fold=2| ,{plsqlSymbol} '{plsqlOperator} def{plsqlStringLiteral} '{plsqlOperator} as{plsqlISAS} def{plsqlIdentifier}
+  52| fold=2| ,{plsqlSymbol} '{plsqlOperator} ghi{plsqlStringLiteral} '{plsqlOperator} as{plsqlISAS} ghi{plsqlIdentifier}
+  53| fold=1| FROM{plsqlReserved} dual{plsqlIdentifier}
+  54| fold=1| WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 2{plsqlIntLiteral}
+  55| fold=1| ){plsqlSymbol} q{plsqlIdentifier}
+  56| fold=0| ON{plsqlReserved} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} xyz{plsqlIdentifier} ){plsqlSymbol}
+  57| fold=1| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved} SET{plsqlReserved}
+  58| fold=1| def{plsqlIdentifier} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlReserved} sysdate{plsqlFunction} FROM{plsqlReserved} dual{plsqlIdentifier} WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral} ){plsqlSymbol}
+  59| fold=1| ghi{plsqlIdentifier} ={plsqlOperator} '{plsqlOperator} where;{plsqlStringLiteral} '{plsqlOperator}
+  60| fold=1| WHEN{plsqlReserved} NOT{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} INSERT{plsqlReserved} ({plsqlSymbol}
+  61| fold=1| abc{plsqlIdentifier} ,{plsqlSymbol} def{plsqlIdentifier} ,{plsqlSymbol} ghi{plsqlIdentifier} ,{plsqlSymbol} xyz{plsqlIdentifier}
+  62| fold=1| ){plsqlSymbol} VALUES{plsqlReserved} ({plsqlSymbol}
+  63| fold=1| abc{plsqlIdentifier} ,{plsqlSymbol} def{plsqlIdentifier} ,{plsqlSymbol} ghi{plsqlIdentifier} ,{plsqlSymbol} xyz{plsqlIdentifier}
+  64| fold=1| ){plsqlSymbol}
+  65| fold=0| ;{plsqlSymbol}

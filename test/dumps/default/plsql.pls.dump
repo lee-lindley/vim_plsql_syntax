@@ -1,0 +1,123 @@
+# PL/SQL syntax dump
+# input: plsql.pls
+# mode: default
+# groups are syntax item names from synID(); colorschemes are not used
+   1| REM{plsqlSqlPlusCommentL} a{plsqlSqlPlusCommentL} sqlplus{plsqlSqlPlusCommentL} comment{plsqlSqlPlusCommentL}
+   2| prompt{plsqlSqlPlusCommand} set{plsqlSqlPlusCommand} this{plsqlSqlPlusCommand} to{plsqlSqlPlusCommand} anything{plsqlSqlPlusCommand} you{plsqlSqlPlusCommand} want{plsqlSqlPlusCommand}
+   3| define{plsqlSqlPlusCommand} literal_keyword="whatever{plsqlSqlPlusCommand} dude"{plsqlSqlPlusCommand}
+   4| whenever{plsqlSqlPlusCommand} sqlerror{plsqlSqlPlusCommand} then{plsqlSqlPlusCommand} failure{plsqlSqlPlusCommand}
+   5| ().,;{plsqlSymbol}
+   6| SELECT{plsqlReserved}
+   7| e{plsqlIdentifier} .{plsqlSymbol} first_name{plsqlIdentifier} AS{plsqlISAS} "{plsqlOperator} First{plsqlQuotedIdentifier} Name{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} e{plsqlIdentifier} .{plsqlSymbol} last_name{plsqlIdentifier} AS{plsqlISAS} "{plsqlOperator} Last{plsqlQuotedIdentifier} Name{plsqlQuotedIdentifier} "{plsqlOperator}
+   8| ,{plsqlSymbol} d{plsqlIdentifier} .{plsqlSymbol} department_name{plsqlIdentifier} AS{plsqlISAS} "{plsqlOperator} Department{plsqlQuotedIdentifier}
+   9| Name{plsqlQuotedIdentifier} "{plsqlOperator}
+  10| ,{plsqlSymbol} '{plsqlOperator} a{plsqlStringLiteral} &literal_keyword{plsqlSqlPlusDefine} string{plsqlStringLiteral} with{plsqlStringLiteral} embedded{plsqlStringLiteral} quote{plsqlStringLiteral} (''){plsqlStringLiteral} '{plsqlOperator} as{plsqlISAS} regq{plsqlIdentifier} ,{plsqlSymbol} q'\{{plsqlOperator} a{plsqlStringLiteral} &&literal_keyword.{plsqlSqlPlusDefine} string{plsqlStringLiteral} with{plsqlStringLiteral} embedded{plsqlStringLiteral} quote{plsqlStringLiteral} ('){plsqlStringLiteral} \}'{plsqlOperator} as{plsqlISAS} qquote{plsqlIdentifier}
+  11| ,{plsqlSymbol} '{plsqlOperator} a{plsqlStringLiteral} string{plsqlStringLiteral} ending{plsqlStringLiteral} in{plsqlStringLiteral} a{plsqlStringLiteral} quote{plsqlStringLiteral} ''{plsqlStringLiteral} '{plsqlOperator} as{plsqlISAS} "{plsqlOperator} regq_end_quote{plsqlQuotedIdentifier} XXX{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} '{plsqlOperator} xxx{plsqlStringLiteral} '{plsqlOperator} AS{plsqlISAS} XXX{plsqlIdentifier}
+  12| ,{plsqlSymbol} 123{plsqlIntLiteral} AS{plsqlISAS} "{plsqlOperator} integer{plsqlQuotedIdentifier} val{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} .7{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} trailing{plsqlQuotedIdentifier} dec{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} 123.{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} really{plsqlQuotedIdentifier} an{plsqlQuotedIdentifier} int{plsqlQuotedIdentifier} but{plsqlQuotedIdentifier} classified{plsqlQuotedIdentifier} float{plsqlQuotedIdentifier} "{plsqlOperator}
+  13| ,{plsqlSymbol} 123.456{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} float{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} 1.27E-2{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} exp{plsqlQuotedIdentifier} not{plsqlQuotedIdentifier} "{plsqlOperator}
+  14| --{plsqlCommentL} leading{plsqlCommentL} sign{plsqlCommentL} is{plsqlCommentL} classified{plsqlCommentL} as{plsqlCommentL} an{plsqlCommentL} operator.{plsqlCommentL} That{plsqlCommentL} works{plsqlCommentL} from{plsqlCommentL} a{plsqlCommentL} logical{plsqlCommentL} perspective{plsqlCommentL} (unary{plsqlCommentL} operator).{plsqlCommentL}
+  15| ,{plsqlSymbol} -{plsqlOperator} 123{plsqlIntLiteral} AS{plsqlISAS} "{plsqlOperator} n{plsqlQuotedIdentifier} integer{plsqlQuotedIdentifier} val{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} -{plsqlOperator} .7{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} n{plsqlQuotedIdentifier} trailing{plsqlQuotedIdentifier} dec{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} -{plsqlOperator} 123.D{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} n{plsqlQuotedIdentifier} really{plsqlQuotedIdentifier} an{plsqlQuotedIdentifier} int{plsqlQuotedIdentifier} but{plsqlQuotedIdentifier} classified{plsqlQuotedIdentifier} double{plsqlQuotedIdentifier} "{plsqlOperator}
+  16| ,{plsqlSymbol} -{plsqlOperator} 123.456{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} n{plsqlQuotedIdentifier} float{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} -{plsqlOperator} 1.27E+2{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} n{plsqlQuotedIdentifier} exp{plsqlQuotedIdentifier} not{plsqlQuotedIdentifier} "{plsqlOperator}
+  17| ,{plsqlSymbol} +{plsqlOperator} 123{plsqlIntLiteral} AS{plsqlISAS} "{plsqlOperator} p{plsqlQuotedIdentifier} integer{plsqlQuotedIdentifier} val{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} +{plsqlOperator} .7{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} p{plsqlQuotedIdentifier} trailing{plsqlQuotedIdentifier} dec{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} +{plsqlOperator} 123.F{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} p{plsqlQuotedIdentifier} really{plsqlQuotedIdentifier} an{plsqlQuotedIdentifier} int{plsqlQuotedIdentifier} but{plsqlQuotedIdentifier} classified{plsqlQuotedIdentifier} float{plsqlQuotedIdentifier} "{plsqlOperator}
+  18| ,{plsqlSymbol} +{plsqlOperator} 123.456f{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} p{plsqlQuotedIdentifier} float{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} -{plsqlOperator} 123.456d{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} p_double{plsqlQuotedIdentifier} "{plsqlOperator} ,{plsqlSymbol} +{plsqlOperator} 1.27E2D{plsqlFloatLiteral} as{plsqlISAS} "{plsqlOperator} p{plsqlQuotedIdentifier} exp{plsqlQuotedIdentifier} not{plsqlQuotedIdentifier} double{plsqlQuotedIdentifier} "{plsqlOperator}
+  19| --{plsqlCommentL} TODO{plsqlTodo} XXX{plsqlTodo} DEBUG{plsqlTodo} NOTE{plsqlTodo} FIXME{plsqlTodo}
+  20| FROM{plsqlReserved} &hr_schema.{plsqlSqlPlusDefine} .{plsqlSymbol} employees{plsqlIdentifier} e{plsqlIdentifier}
+  21| JOIN{plsqlKeyword} &&hr_schema.{plsqlSqlPlusDefine} .{plsqlSymbol} departments{plsqlIdentifier} d{plsqlIdentifier}
+  22| ON{plsqlReserved} e{plsqlIdentifier} .{plsqlSymbol} department_id{plsqlIdentifier} ={plsqlOperator} d{plsqlIdentifier} .{plsqlSymbol} department_id{plsqlIdentifier}
+  23| WHERE{plsqlReserved} e{plsqlIdentifier} .{plsqlSymbol} first_name{plsqlIdentifier} ={plsqlOperator} '{plsqlOperator} Bruce{plsqlStringLiteral} '{plsqlOperator} AND{plsqlOperator} e{plsqlIdentifier} .{plsqlSymbol} last_name{plsqlIdentifier} ={plsqlOperator} '{plsqlOperator} Lee{plsqlStringLiteral} '{plsqlOperator}
+  24| ORDER{plsqlReserved} BY{plsqlReserved} d{plsqlIdentifier} .{plsqlSymbol} department_name{plsqlIdentifier} ;{plsqlSymbol}
+  25| 
+  26| MERGE{plsqlKeyword} INTO{plsqlReserved} xyz{plsqlIdentifier} t{plsqlIdentifier}
+  27| USING{plsqlKeyword} ({plsqlSymbol}
+  28| SELECT{plsqlReserved} abc{plsqlIdentifier} FROM{plsqlReserved} zala{plsqlIdentifier} WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 1{plsqlIntLiteral} and{plsqlOperator} TO_DATE{plsqlFunction} ({plsqlSymbol} '{plsqlOperator} 12/31/2021{plsqlStringLiteral} '{plsqlOperator} ,{plsqlSymbol} '{plsqlOperator} mm/dd/yyyy{plsqlStringLiteral} '{plsqlOperator} ){plsqlSymbol} <{plsqlOperator} SYSDATE{plsqlFunction}
+  29| ){plsqlSymbol} q{plsqlIdentifier}
+  30| ON{plsqlReserved} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ){plsqlSymbol}
+  31| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved} SET{plsqlReserved} def{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier}
+  32| WHEN{plsqlReserved} NOT{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} INSERT{plsqlReserved} ({plsqlSymbol} abc{plsqlIdentifier} ,{plsqlSymbol} def{plsqlIdentifier} ){plsqlSymbol} VALUES{plsqlReserved} ({plsqlSymbol} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ,{plsqlSymbol} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} );{plsqlSymbol}
+  33| UPDATE{plsqlReserved} xyz{plsqlIdentifier} SET{plsqlReserved} def{plsqlIdentifier} ={plsqlOperator} abc{plsqlIdentifier} WHERE{plsqlReserved} 1{plsqlIntLiteral} ={plsqlOperator} 2{plsqlIntLiteral} ;{plsqlSymbol}
+  34| DELETE{plsqlReserved} FROM{plsqlReserved} xyz{plsqlIdentifier} WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} def{plsqlIdentifier} ;{plsqlSymbol}
+  35| 
+  36| CREATE{plsqlReserved} OR{plsqlReserved}
+  37| REPLACE{plsqlReserved}
+  38| PACKAGE{plsqlKeyword}
+  39| sample_pkg{plsqlIdentifier}
+  40| PROCEDURE{plsqlKeyword} transform_perl_regexp{plsqlIdentifier} ({plsqlSymbol} p_re{plsqlIdentifier} VARCHAR2{plsqlStorage} ){plsqlSymbol}
+  41| RETURN{plsqlKeyword} VARCHAR2{plsqlStorage}
+  42| DETERMINISTIC{plsqlKeyword}
+  43| ;{plsqlSymbol}
+  44| CURSOR{plsqlKeyword} c1{plsqlIdentifier}
+  45| IS{plsqlISAS}
+  46| SELECT{plsqlReserved} sysdate{plsqlFunction} from{plsqlReserved} dual{plsqlIdentifier}
+  47| ;{plsqlSymbol}
+  48| cursor{plsqlKeyword} c2{plsqlIdentifier} ({plsqlSymbol} d{plsqlIdentifier} date{plsqlStorage} ){plsqlSymbol} is{plsqlISAS}
+  49| select{plsqlReserved} d{plsqlIdentifier} from{plsqlReserved} dual{plsqlIdentifier} ;{plsqlSymbol}
+  50| 
+  51| cursor{plsqlKeyword} c3{plsqlIdentifier} ({plsqlSymbol} d{plsqlIdentifier} date{plsqlStorage} ){plsqlSymbol} return{plsqlKeyword} date{plsqlStorage} is{plsqlISAS}
+  52| select{plsqlReserved} d{plsqlIdentifier} from{plsqlReserved} dual{plsqlIdentifier}
+  53| ;{plsqlSymbol}
+  54| 
+  55| cursor{plsqlKeyword} c4{plsqlIdentifier} return{plsqlKeyword} date{plsqlStorage} is{plsqlISAS}
+  56| select{plsqlReserved} d{plsqlIdentifier} from{plsqlReserved} dual{plsqlIdentifier} ;{plsqlSymbol}
+  57| END{plsqlEND} sample_pkg{plsqlIdentifier} ;{plsqlSymbol}
+  58| /{plsqlOperator}
+  59| CREATE{plsqlReserved} OR{plsqlReserved} REPLACE{plsqlReserved} PACKAGE{plsqlKeyword} BODY{plsqlReserved} sample_pkg{plsqlIdentifier}
+  60| FUNCTION{plsqlKeyword} transform_perl_regexp{plsqlIdentifier} ({plsqlSymbol} p_re{plsqlIdentifier} VARCHAR2{plsqlStorage} ){plsqlSymbol}
+  61| RETURN{plsqlKeyword} VARCHAR2{plsqlStorage} DETERMINISTIC{plsqlKeyword} IS{plsqlISAS}
+  62| /*{plsqlComment}
+  63| strip{plsqlComment} comment{plsqlComment} blocks{plsqlComment} that{plsqlComment} start{plsqlComment} with{plsqlComment} at{plsqlComment} least{plsqlComment} one{plsqlComment} blank,{plsqlComment} then{plsqlComment}
+  64| '--'{plsqlComment} or{plsqlComment} '#',{plsqlComment} then{plsqlComment} everything{plsqlComment} to{plsqlComment} end{plsqlComment} of{plsqlComment} line{plsqlComment} or{plsqlComment} string{plsqlComment}
+  65| ===>{plsqlComment} shows{plsqlComment} /*{plsqlComment} does{plsqlComment} not{plsqlComment} start{plsqlComment} a{plsqlComment} new{plsqlComment} comment{plsqlComment}
+  66| */{plsqlComment}
+  67| --{plsqlCommentL} quoted{plsqlCommentL} string{plsqlCommentL} with{plsqlCommentL} embedded{plsqlCommentL} newline{plsqlCommentL}
+  68| c_strip_comments_regexp{plsqlIdentifier} CONSTANT{plsqlKeyword} VARCHAR2{plsqlStorage} ({plsqlSymbol} 32767{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} q'+{plsqlOperator} [[:blank:]](--|#).*($|{plsqlStringLiteral}
+  69| ){plsqlStringLiteral} +'{plsqlOperator} ;{plsqlSymbol}
+  70| $IF{plsqlPseudo} $$is_dummy_needed{plsqlPseudo} $then{plsqlPseudo}
+  71| c_dummy{plsqlIdentifier} CONSTANT{plsqlKeyword} VARCHAR2{plsqlStorage} ({plsqlSymbol} 30{plsqlIntLiteral} ){plsqlSymbol} :={plsqlOperator} '{plsqlOperator} newline>{plsqlStringLiteral}
+  72| <anotherline{plsqlStringLiteral} '{plsqlOperator} ;{plsqlSymbol}
+  73| v_rec{plsqlIdentifier} hr{plsqlIdentifier} .{plsqlSymbol} employees{plsqlIdentifier} %ROWTYPE{plsqlTypeAttribute} ;{plsqlSymbol}
+  74| v_dummy2{plsqlIdentifier} hr{plsqlIdentifier} .{plsqlSymbol} employees{plsqlIdentifier} .{plsqlSymbol} employee_id{plsqlIdentifier} %type{plsqlTypeAttribute} ;{plsqlSymbol}
+  75| $End{plsqlPseudo}
+  76| BEGIN{plsqlBEGIN}
+  77| IF{plsqlConditional} TRUE{plsqlBooleanLiteral} THEN{plsqlReserved}
+  78| --{plsqlCommentL} note{plsqlCommentL} that{plsqlCommentL} \\n,{plsqlCommentL} \\r{plsqlCommentL} and{plsqlCommentL} \\t{plsqlCommentL} will{plsqlCommentL} be{plsqlCommentL} replaced{plsqlCommentL} if{plsqlCommentL} not{plsqlCommentL} preceded{plsqlCommentL} by{plsqlCommentL} a{plsqlCommentL} \\{plsqlCommentL}
+  79| --{plsqlCommentL} \\\\n{plsqlCommentL} and{plsqlCommentL} \\\\t{plsqlCommentL} will{plsqlCommentL} not{plsqlCommentL} be{plsqlCommentL} replaced.{plsqlCommentL} Unfortunately,{plsqlCommentL} neither{plsqlCommentL} will{plsqlCommentL} \\\\\\n{plsqlCommentL} or{plsqlCommentL} \\\\\\t.{plsqlCommentL}
+  80| --{plsqlCommentL} If{plsqlCommentL} you{plsqlCommentL} need{plsqlCommentL} \\\\\\n,{plsqlCommentL} use{plsqlCommentL} \\\\{plsqlCommentL} \\n{plsqlCommentL} since{plsqlCommentL} the{plsqlCommentL} space{plsqlCommentL} will{plsqlCommentL} be{plsqlCommentL} removed.{plsqlCommentL}
+  81| --{plsqlCommentL} We{plsqlCommentL} are{plsqlCommentL} not{plsqlCommentL} parsing{plsqlCommentL} into{plsqlCommentL} tokens,{plsqlCommentL} so{plsqlCommentL} this{plsqlCommentL} is{plsqlCommentL} as{plsqlCommentL} close{plsqlCommentL} as{plsqlCommentL} we{plsqlCommentL} can{plsqlCommentL} get{plsqlCommentL} cheaply{plsqlCommentL}
+  82| RETURN{plsqlKeyword}
+  83| REGEXP_REPLACE{plsqlFunction} ({plsqlSymbol}
+  84| REGEXP_REPLACE{plsqlFunction} ({plsqlSymbol}
+  85| REGEXP_REPLACE{plsqlFunction} ({plsqlSymbol}
+  86| REGEXP_REPLACE{plsqlFunction} ({plsqlSymbol}
+  87| REGEXP_REPLACE{plsqlFunction} ({plsqlSymbol} p_re{plsqlIdentifier} ,{plsqlSymbol} c_strip_comments_regexp{plsqlIdentifier} ,{plsqlSymbol} NULL{plsqlBooleanLiteral} ,{plsqlSymbol} 1{plsqlIntLiteral} ,{plsqlSymbol} 0{plsqlIntLiteral} ,{plsqlSymbol} '{plsqlOperator} m{plsqlStringLiteral} '{plsqlOperator} ){plsqlSymbol} --{plsqlCommentL} strip{plsqlCommentL} comments{plsqlCommentL}
+  88| ,{plsqlSymbol} '{plsqlOperator} \\s+{plsqlStringLiteral} '{plsqlOperator} ,{plsqlSymbol} NULL{plsqlBooleanLiteral} ,{plsqlSymbol} 1{plsqlIntLiteral} ,{plsqlSymbol} 0{plsqlIntLiteral} --{plsqlCommentL} strip{plsqlCommentL} spaces{plsqlCommentL} and{plsqlCommentL} newlines{plsqlCommentL} too{plsqlCommentL} like{plsqlCommentL} 'x'{plsqlCommentL} modifier{plsqlCommentL}
+  89| ){plsqlSymbol}
+  90| ,{plsqlSymbol} q'[{plsqlOperator} (^|[^\\\\])\\\\t{plsqlStringLiteral} ]'{plsqlOperator} ,{plsqlSymbol} '{plsqlOperator} \\1{plsqlStringLiteral} '||{plsqlOperator} CHR{plsqlFunction} ({plsqlSymbol} 9{plsqlIntLiteral} ),{plsqlSymbol} 1{plsqlIntLiteral} ,{plsqlSymbol} 0{plsqlIntLiteral} --{plsqlCommentL} replace{plsqlCommentL} \\t{plsqlCommentL} with{plsqlCommentL} tab{plsqlCommentL} character{plsqlCommentL} value{plsqlCommentL} so{plsqlCommentL} it{plsqlCommentL} works{plsqlCommentL} like{plsqlCommentL} in{plsqlCommentL} perl{plsqlCommentL}
+  91| ){plsqlSymbol}
+  92| ,{plsqlSymbol} q'\{{plsqlOperator} (^|[^\\\\])\\\\n{plsqlStringLiteral} \}'{plsqlOperator} ,{plsqlSymbol} '{plsqlOperator} \\1{plsqlStringLiteral} '||{plsqlOperator} CHR{plsqlFunction} ({plsqlSymbol} 10{plsqlIntLiteral} ),{plsqlSymbol} 1{plsqlIntLiteral} ,{plsqlSymbol} 0{plsqlIntLiteral} --{plsqlCommentL} replace{plsqlCommentL} \\n{plsqlCommentL} with{plsqlCommentL} newline{plsqlCommentL} character{plsqlCommentL} value{plsqlCommentL} so{plsqlCommentL} it{plsqlCommentL} works{plsqlCommentL} like{plsqlCommentL} in{plsqlCommentL} perl{plsqlCommentL}
+  93| ){plsqlSymbol}
+  94| ,{plsqlSymbol} q'({plsqlOperator} (^|[^\\\\])\\\\r{plsqlStringLiteral} )'{plsqlOperator} ,{plsqlSymbol} '{plsqlOperator} \\1{plsqlStringLiteral} '||{plsqlOperator} CHR{plsqlFunction} ({plsqlSymbol} 13{plsqlIntLiteral} ),{plsqlSymbol} 1{plsqlIntLiteral} ,{plsqlSymbol} 0{plsqlIntLiteral} --{plsqlCommentL} replace{plsqlCommentL} \\r{plsqlCommentL} with{plsqlCommentL} CR{plsqlCommentL} character{plsqlCommentL} value{plsqlCommentL} so{plsqlCommentL} it{plsqlCommentL} works{plsqlCommentL} like{plsqlCommentL} in{plsqlCommentL} perl{plsqlCommentL}
+  95| ){plsqlSymbol}
+  96| ;{plsqlSymbol}
+  97| ELSE{plsqlConditional}
+  98| DBMS_OUTPUT{plsqlIdentifier} .{plsqlSymbol} put_line{plsqlIdentifier} ({plsqlSymbol} '{plsqlOperator} no{plsqlStringLiteral} way!{plsqlStringLiteral} '{plsqlOperator} );{plsqlSymbol}
+  99| END{plsqlConditional} IF{plsqlConditional} ;{plsqlSymbol}
+ 100| END{plsqlEND} transform_perl_regexp{plsqlIdentifier} ;{plsqlSymbol}
+ 101| END{plsqlEND} sample_pkg{plsqlIdentifier} ;{plsqlSymbol}
+ 102| /{plsqlOperator}
+ 103| BEGIN{plsqlBEGIN}
+ 104| --{plsqlCommentL} dot{plsqlCommentL} words{plsqlCommentL} after{plsqlCommentL} parens{plsqlCommentL}
+ 105| v_sql{plsqlIdentifier} :={plsqlOperator} '{plsqlOperator} INSERT{plsqlStringLiteral} INTO{plsqlStringLiteral} ora$ptt_csv({plsqlStringLiteral}
+ 106| '{plsqlOperator}
+ 107| ||{plsqlOperator} v_cols{plsqlIdentifier} .{plsqlSymbol} map{plsqlKeyword} ({plsqlSymbol} '{plsqlOperator} "$_"{plsqlStringLiteral} '{plsqlOperator} ).{plsqlSymbol} join{plsqlKeyword} ({plsqlSymbol} '{plsqlOperator} ,{plsqlStringLiteral} '{plsqlOperator} ){plsqlSymbol} --{plsqlCommentL} the{plsqlCommentL} column{plsqlCommentL} names{plsqlCommentL} in{plsqlCommentL} dquotes{plsqlCommentL}
+ 108| ||'{plsqlOperator}
+ 109| ){plsqlStringLiteral} VALUES{plsqlStringLiteral} ({plsqlStringLiteral}
+ 110| '{plsqlOperator}
+ 111| ||{plsqlOperator} v_cols{plsqlIdentifier} .{plsqlSymbol} map{plsqlKeyword} ({plsqlSymbol} '{plsqlOperator} :$##index_val##{plsqlStringLiteral} '{plsqlOperator} ).{plsqlSymbol} join{plsqlKeyword} ({plsqlSymbol} '{plsqlOperator} ,{plsqlStringLiteral} '{plsqlOperator} ){plsqlSymbol} --{plsqlCommentL} :1,{plsqlCommentL} :2,{plsqlCommentL} :3,{plsqlCommentL} etc...{plsqlCommentL} bind{plsqlCommentL} placeholders{plsqlCommentL}
+ 112| ||'{plsqlOperator}
+ 113| ){plsqlStringLiteral} '{plsqlOperator} ;{plsqlSymbol}
+ 114| END{plsqlEND} ;{plsqlSymbol}
+ 115| --{plsqlCommentL} dot{plsqlCommentL} words{plsqlCommentL} with{plsqlCommentL} dquotes{plsqlCommentL}
+ 116| SELECT{plsqlReserved} X{plsqlIdentifier} .{plsqlSymbol} "{plsqlOperator} myObject{plsqlQuotedIdentifier} "{plsqlOperator} .{plsqlSymbol} get{plsqlKeyword} (),{plsqlSymbol} X{plsqlIdentifier} .{plsqlSymbol} "{plsqlOperator} myObject{plsqlQuotedIdentifier} "{plsqlOperator} .{plsqlParen} COUNT{plsqlFunction} ,{plsqlSymbol} X{plsqlIdentifier} .{plsqlSymbol} "{plsqlOperator} myObject{plsqlQuotedIdentifier} "{plsqlOperator} .{plsqlSymbol} obscureLocalMethod{plsqlIdentifier} (){plsqlSymbol}
+ 117| FROM{plsqlReserved} a{plsqlIdentifier} X{plsqlIdentifier}
+ 118| ;{plsqlSymbol}
+ 119| --{plsqlCommentL} shows{plsqlCommentL} a{plsqlCommentL} comment{plsqlCommentL} on{plsqlCommentL} last{plsqlCommentL} line{plsqlCommentL}
