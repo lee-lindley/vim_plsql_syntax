@@ -699,7 +699,7 @@ syn region plsqlSqlPlusCommand  start="^\(DEFINE\|PROMPT\|ACCEPT\|EXEC\|HOST\|SH
 "   SET col = ... , SET t.col = ... , SET "Quoted Col" = ...
 "   SET col <newline> = ...
 " Bare SET on its own line is SQL (UPDATE/MERGE), not SQL*Plus.
-syn region plsqlSqlPlusCommand  start="^\s*SET\s\+\%((\|\<\(TRANSACTION\|CONSTRAINTS\|ROLE\)\>\|\%(\%([a-z][a-z0-9$_#]*\|\"\%([^\"]\|\"\"\)*\"\)\%(\.\%([a-z][a-z0-9$_#]*\|\"\%([^\"]\|\"\"\)*\"\)\)*\)\_s*=\)\@!" skip="\\$" end="$" keepend extend
+syn region plsqlSqlPlusCommand  start="^\s*SET\(\s\+\)\@>\%((\|\<\(TRANSACTION\|CONSTRAINTS\|ROLE\)\>\|\%(\%([a-z][a-z0-9$_#]*\|\"\%([^\"]\|\"\"\)*\"\)\%(\.\%([a-z][a-z0-9$_#]*\|\"\%([^\"]\|\"\"\)*\"\)\)*\)\_s*=\)\@!" skip="\\$" end="$" keepend extend
 syn region plsqlSqlPlusRunFile  start="^\(@\|@@\)" skip="\\$" end="$" keepend extend
 
 if get(g:,"plsql_fold",0) == 1
