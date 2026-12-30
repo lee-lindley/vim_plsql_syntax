@@ -28,6 +28,7 @@ test/
   assert_syntax.vim         focused assertions
   plsql.pls                 existing sample inputs; also used for README screenshots
   select_fold.sql
+  set.sql
   update.sql
   update_non_dml.sql
   with.sql

@@ -177,13 +177,20 @@ function! s:CheckUpdateCases(path, mode) abort
     let l:lnum += 1
   endwhile
 
-  " SQL*Plus SET commands from the regression file, including lowercase.
-  if fnamemodify(a:path, ':t') ==# 'update_non_dml.sql'
+  " SQL*Plus SET commands from the SET regression file, including lowercase.
+  if fnamemodify(a:path, ':t') ==# 'set.sql'
     call s:AssertSqlPlusSet(s:FindLine('^SET SERVEROUTPUT ON'), a:mode, l:tag)
     call s:AssertSqlPlusSet(s:FindLine('^SET LINESIZE 200'), a:mode, l:tag)
     call s:AssertSqlPlusSet(s:FindLine('^SET DEFINE OFF'), a:mode, l:tag)
     call s:AssertSqlPlusSet(s:FindLine('^set timing on'), a:mode, l:tag)
 
+    if a:mode ==# 'fold'
+      call s:ExpectEq(foldlevel(s:FindLine('^SET abc = xyz')), 1,
+            \ l:tag . ': multi-line UPDATE ... SET should fold the assignment list')
+    endif
+  endif
+
+  if fnamemodify(a:path, ':t') ==# 'update_non_dml.sql'
     " Non-DML UPDATE must not swallow the rest of the statement or file.
     call s:AssertFollowingStillHighlighted(
           \ s:FindLine('^GRANT UPDATE ON my_table TO test_user'),
@@ -208,8 +215,6 @@ function! s:CheckUpdateCases(path, mode) abort
             \ l:tag . ': last line foldlevel should be 0; a swallowed region often keeps the rest of the file folded')
       call s:ExpectEq(foldlevel(s:FindLine('^GRANT UPDATE ON my_table TO test_user')), 0,
             \ l:tag . ': GRANT UPDATE should not sit inside an UPDATE fold')
-      call s:ExpectEq(foldlevel(s:FindLine('^SET abc = xyz')), 1,
-            \ l:tag . ': multi-line UPDATE ... SET should fold the assignment list')
     endif
   endif
 
@@ -257,6 +262,7 @@ try
   for s:mode in ['default', 'fold', 'legacy']
     call s:CheckUpdateCases(s:test_dir . '/update.sql', s:mode)
     call s:CheckUpdateCases(s:test_dir . '/update_non_dml.sql', s:mode)
+    call s:CheckUpdateCases(s:test_dir . '/set.sql', s:mode)
   endfor
   call s:CheckFtplugin()
 catch
