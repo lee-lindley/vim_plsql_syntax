@@ -13,12 +13,12 @@
    8| fold=0| set{plsqlSqlPlusCommand} timing{plsqlSqlPlusCommand} on{plsqlSqlPlusCommand}
    9| fold=0| --{plsqlCommentL} same{plsqlCommentL} as{plsqlCommentL} above{plsqlCommentL} w/{plsqlCommentL} LEADING{plsqlCommentL} WHITESPACE{plsqlCommentL}
   10| fold=0| SET{plsqlSqlPlusCommand} SERVEROUTPUT{plsqlSqlPlusCommand} ON{plsqlSqlPlusCommand} SIZE{plsqlSqlPlusCommand} UNLIMITED{plsqlSqlPlusCommand}
-  11| fold=0| SET{plsqlReserved} LINESIZE{plsqlIdentifier} 200{plsqlIntLiteral}
-  12| fold=0| SET{plsqlReserved} DEFINE{plsqlIdentifier} OFF{plsqlKeyword}
+  11| fold=0| SET{plsqlSqlPlusCommand} LINESIZE{plsqlSqlPlusCommand} 200{plsqlSqlPlusCommand}
+  12| fold=0| SET{plsqlSqlPlusCommand} DEFINE{plsqlSqlPlusCommand} OFF{plsqlSqlPlusCommand}
   13| fold=0| SET{plsqlSqlPlusCommand} COLSEP{plsqlSqlPlusCommand} ','{plsqlSqlPlusCommand}
-  14| fold=0| SET{plsqlReserved} SQLPROMPT{plsqlIdentifier} '{plsqlOperator} _user>{plsqlStringLiteral} '{plsqlOperator}
-  15| fold=0| SET{plsqlReserved} MARKUP{plsqlIdentifier} HTML{plsqlIdentifier} ON{plsqlReserved} TABLE{plsqlReserved} "{plsqlOperator} border=1{plsqlQuotedIdentifier} "{plsqlOperator}
-  16| fold=0| set{plsqlReserved} timing{plsqlIdentifier} on{plsqlReserved}
+  14| fold=0| SET{plsqlSqlPlusCommand} SQLPROMPT{plsqlSqlPlusCommand} '_user>{plsqlSqlPlusCommand} '{plsqlSqlPlusCommand}
+  15| fold=0| SET{plsqlSqlPlusCommand} MARKUP{plsqlSqlPlusCommand} HTML{plsqlSqlPlusCommand} ON{plsqlSqlPlusCommand} TABLE{plsqlSqlPlusCommand} "border=1"{plsqlSqlPlusCommand}
+  16| fold=0| set{plsqlSqlPlusCommand} timing{plsqlSqlPlusCommand} on{plsqlSqlPlusCommand}
   17| fold=0| 
   18| fold=0| --{plsqlCommentL} SQL{plsqlCommentL} SET{plsqlCommentL} statements,{plsqlCommentL} not{plsqlCommentL} SQL*Plus.{plsqlCommentL}
   19| fold=0| SET{plsqlReserved} TRANSACTION{plsqlKeyword} READ{plsqlKeyword} ONLY{plsqlKeyword} ;{plsqlSymbol}
