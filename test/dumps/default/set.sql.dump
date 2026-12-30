@@ -28,11 +28,11 @@
   24| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
   25| ;{plsqlSymbol}
   26| --{plsqlCommentL} same{plsqlCommentL} as{plsqlCommentL} above{plsqlCommentL} w/{plsqlCommentL} TRAILING{plsqlCommentL} WHITESPACE{plsqlCommentL}
-  27| SET{plsqlSqlPlusCommand} TRANSACTION{plsqlSqlPlusCommand} READ{plsqlSqlPlusCommand} ONLY;{plsqlSqlPlusCommand}
-  28| SET{plsqlSqlPlusCommand} CONSTRAINTS{plsqlSqlPlusCommand} ALL{plsqlSqlPlusCommand} IMMEDIATE;{plsqlSqlPlusCommand}
-  29| SET{plsqlSqlPlusCommand} ROLE{plsqlSqlPlusCommand} role_name;{plsqlSqlPlusCommand}
+  27| SET{plsqlReserved} TRANSACTION{plsqlKeyword} READ{plsqlKeyword} ONLY{plsqlKeyword} ;{plsqlSymbol}
+  28| SET{plsqlReserved} CONSTRAINTS{plsqlKeyword} ALL{plsqlReserved} IMMEDIATE{plsqlKeyword} ;{plsqlSymbol}
+  29| SET{plsqlReserved} ROLE{plsqlKeyword} role_name{plsqlIdentifier} ;{plsqlSymbol}
   30| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
-  31| SET{plsqlSqlPlusCommand} abc{plsqlSqlPlusCommand} ={plsqlSqlPlusCommand} xyz{plsqlSqlPlusCommand}
+  31| SET{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} xyz{plsqlIdentifier}
   32| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
   33| ;{plsqlSymbol}
   34| 
