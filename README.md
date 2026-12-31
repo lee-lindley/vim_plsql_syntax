@@ -25,6 +25,10 @@ Repository includes
 ## Content
 
 - [Installation](#installation)
+    - [Install Script](#install-script)
+    - [Manual Install](#manual-install)
+    - [Color Scheme (optional)](#color-scheme-optional)
+    - [Suggested vimrc Additions](#suggested-vimrc-additions)
 - [Options](#options)
 - [plsql.vim syntax file](#plsqlvim-syntax-file)
     - [Folding](#folding)
@@ -43,26 +47,30 @@ Repository includes
 
 ## Installation
 
+Vim 9.0 and later already include a version of *syntax/plsql.vim* and *ftplugin/plsql.vim*, so no install is needed to use what ships with Vim. Install from this repository if you have an older Vim, or want changes here before they reach a Vim release.
+
 The files are placed under your home directory. Do not put them in the common location under Program Files (or /usr/local/share unless you know what you are doing) because those can be clobbered by a reinstall or upgrade of vim.
 
 ### Install Script
 
-"From a clone of this repository, or an unpacked release archive from the [Releases page](https://github.com/lee-lindley/vim_plsql_syntax/releases), run `bash install.sh`.  That copies `syntax/plsql.vim`, `ftplugin/plsql.vim`, and `doc/plsql.txt` into `~/.vim` on Linux and macOS, or into `~/vimfiles` in Git Bash on Windows, after backing up any existing copies under `~/.vim_plsql_backup/<YYYYMMDD-HHMMSS>/`. It then runs `:helptags` on the destination `doc` folder. Override the destination with a directory argument or `--dest DIR`, the backup root with `--backup-dir DIR`, use `--nvim` for `~/.config/nvim`, and `--no-doc` to skip the help file. `bash install.sh --help` lists the options, including `--dry-run`. Putting this repository on Vim's `'runtimepath'` with a plugin manager still works. After a plugin-manager install, run `:helptags` on that copy's `doc` directory.
+From a clone of this repository, or an unpacked release archive from the [Releases page](https://github.com/lee-lindley/vim_plsql_syntax/releases), run `bash install.sh`.  That copies `syntax/plsql.vim`, `ftplugin/plsql.vim`, and `doc/plsql.txt` into `~/.vim` on Linux and macOS, or into `~/vimfiles` in Git Bash on Windows, after backing up any existing copies under `~/.vim_plsql_backup/<YYYYMMDD-HHMMSS>/`. It then runs `:helptags` on the destination `doc` folder. Override the destination with a directory argument or `--dest DIR`, the backup root with `--backup-dir DIR`, use `--nvim` for `~/.config/nvim`, and `--no-doc` to skip the help file. `bash install.sh --help` lists the options, including `--dry-run`. Putting this repository on Vim's `'runtimepath'` with a plugin manager still works. After a plugin-manager install, run `:helptags` on that copy's `doc` directory.
 
 ### Manual Install
 
-If you are on Unix, create directories *~/.vim/ftplugin*, *~/.vim/syntax*, *~/.vim/doc* and *~/.vim/colors* if they do not already exist. On windows it is your %USERPROFILE% folder (usually C:\Users\YourLoginName) and below that *vimfiles/ftplugin*, *vimfiles/syntax*, *vimfiles/doc*, *vimfiles/colors*.
+If you are on Unix, create directories *~/.vim/ftplugin*, *~/.vim/syntax* and *~/.vim/doc* if they do not already exist. On windows it is your %USERPROFILE% folder (usually C:\Users\YourLoginName) and below that *vimfiles/ftplugin*, *vimfiles/syntax* and *vimfiles/doc*.
 
 * Install *syntax/plsql.vim* into *~/.vim/syntax* (or *%USERPROFILE%/vimfiles/syntax* on Windows).
 * Install *ftplugin/plsql.vim* into *~/.vim/ftplugin* (or *%USERPROFILE%/vimfiles/ftplugin* on Windows).
 * Install *doc/plsql.txt* into *~/.vim/doc* (or *%USERPROFILE%/vimfiles/doc* on Windows), then run `:helptags ~/.vim/doc`.
 
-### Colors Files
-* If you want the colors file demonstrated in [test/COLORS.md](test/COLORS.md), install *colors/lee.vim* from the repository into *~/.vim/colors* (or *%USERPROFILE%/vimfiles/colors* on Windows).
+### Color Scheme (optional)
+
+If you want the color file demonstrated in [test/COLORS.md](test/COLORS.md), create *~/.vim/colors* (or *%USERPROFILE%/vimfiles/colors* on Windows) if needed and install *colors/lee.vim* from the repository into it. The install script does not install it.
 
 These configuration files can be used independently. *plsql.vim* works just fine with *elflord* and other color schemes that ship with vim. *lee.vim* uses some highlight groups the common color files do not while folding together some that the common color groups separate. This is discussed in [test/COLORS.md](test/COLORS.md).
 
 ### Suggested vimrc Additions
+
 You might want to add the following to your *.vimrc* (or *_vimrc* file on windows):
 
 ```vim
