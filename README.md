@@ -1,17 +1,31 @@
 # vim_plsql_syntax
 
+[![syntax-tests](https://github.com/lee-lindley/vim_plsql_syntax/actions/workflows/syntax-tests.yml/badge.svg)](https://github.com/lee-lindley/vim_plsql_syntax/actions/workflows/syntax-tests.yml)
+
 Provides for syntax highlighting of Oracle SQL and PL/SQL files in *vim*.
 
 Repository includes
 
     syntax/plsql.vim
     ftplugin/plsql.vim
+    doc/plsql.txt
     colors/lee.vim
 
 [Syntax Highlighting for PL/SQL in vim](https://lee-lindley.github.io/oracle/plsql/sql/vim/2022/04/29/vim-plsql-syntax.html) describes how I came to create this repository.
 
+## Features
+
+- Oracle SQL and PL/SQL highlighting through 19c, including Q-quotes
+- Optional syntax folding
+- Highlighting for a subset of SQL*Plus commands and define variables
+- *ftplugin/plsql.vim* for comments and optional folding
+- *colors/lee.vim*, a black-background color file
+- Vim help in *doc/plsql.txt* (`:help plsql.txt`)
+
 ## Content
 
+- [Installation](#installation)
+- [Options](#options)
 - [plsql.vim syntax file](#plsqlvim-syntax-file)
     - [Folding](#folding)
         - [Procedures and Functions](#procedures-and-functions-folding)
@@ -22,8 +36,106 @@ Repository includes
 - [lee.vim color file](#leevim-color-file)
 - [Screenshots](#screenshots)
 - [Tests](#tests)
-- [Installation](#installation)
+- [Contributing](#contributing)
+- [Credits](#credits)
+- [License](#license)
 
+
+## Installation
+
+The files are placed under your home directory. Do not put them in the common location under Program Files (or /usr/local/share unless you know what you are doing) because those can be clobbered by a reinstall or upgrade of vim.
+
+
+If you are on Unix, create directories *~/.vim/ftplugin*, *~/.vim/syntax*, *~/.vim/doc* and *~/.vim/colors* if they do not already exist. On windows it is your %USERPROFILE% folder (usually C:\Users\YourLoginName) and below that *vimfiles/ftplugin*, *vimfiles/syntax*, *vimfiles/doc*, *vimfiles/colors*.
+
+* Install *syntax/plsql.vim* into *~/.vim/syntax* (or *%USERPROFILE%/vimfiles/syntax* on Windows).
+* Install *ftplugin/plsql.vim* into *~/.vim/ftplugin* (or *%USERPROFILE%/vimfiles/ftplugin* on Windows).
+* Install *doc/plsql.txt* into *~/.vim/doc* (or *%USERPROFILE%/vimfiles/doc* on Windows), then run `:helptags ~/.vim/doc`.
+* If you want the colors file demonstrated in [test/COLORS.md](test/COLORS.md), install *colors/lee.vim* from the repository into *~/.vim/colors* (or *%USERPROFILE%/vimfiles/colors* on Windows).
+
+From a clone of this repository you can also run `bash install.sh`. That copies `syntax/plsql.vim`, `ftplugin/plsql.vim`, and `doc/plsql.txt` into `~/.vim` on Linux and macOS, or into `~/vimfiles` in Git Bash on Windows, after backing up any existing copies under `~/.vim_plsql_backup/<YYYYMMDD-HHMMSS>/`. It then runs `:helptags` on the destination `doc` folder. Override the destination with a directory argument or `--dest DIR`, the backup root with `--backup-dir DIR`, use `--nvim` for `~/.config/nvim`, and `--no-doc` to skip the help file. `bash install.sh --help` lists the options, including `--dry-run`. Putting this repository on Vim's `'runtimepath'` with a plugin manager still works. After a plugin-manager install, run `:helptags` on that copy's `doc` directory.
+
+These configuration files can be used independently. *plsql.vim* works just fine with *elflord* and other color schemes that ship with vim. *lee.vim* uses some highlight groups the common color files do not while folding together some that the common color groups separate. This is discussed in [test/COLORS.md](test/COLORS.md).
+
+You might want to add the following to your *.vimrc* (or *_vimrc* file on windows):
+
+```vim
+syntax enable
+colorscheme lee
+au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg set filetype=plsql
+au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg syntax on
+```
+
+You could also make the colorscheme switch with an auto command upon syntax file load rather than setting it for all files. If so it would need to be after the line that turns syntax on. For example if you want colorscheme **elflord** for most files, but **lee** for Oracle files, then...
+
+```vim
+colorscheme elflord
+au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg set filetype=plsql
+au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg syntax on
+au Syntax plsql colorscheme lee
+```
+
+If you want to turn on folding, and optionally open all folds when the file is loaded (default when you turn on folding is to start with all folds closed), add the following to *.vimrc*.  The order matters. *plsql_fold* must be set before loading the syntax file and the auto command to open all folds (zR) must come after the auto commands to load the syntax file.
+
+```vim
+let plsql_fold = 1
+" let plsql_disable_procedure_fold = 1
+au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg set filetype=plsql
+au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg syntax on
+au Syntax plsql colorscheme lee
+au Syntax plsql normal zR
+au Syntax plsql set foldcolumn=2 "optional if you want to see choosable folds on the left
+```
+
+As noted in the [Folding](#folding) section you may encounter files where vim takes a very long time to parse the syntax of a plsql file. The most likely cause is that the code author does not put procedure names on the closing END statement of the procedure. Although I do so religiously, many people do not. If I'm working on someone else's code I may put a project level *.vimlocal* file in the directory containing this variable setting:
+
+```vim
+:let plsql_disable_procedure_fold = 1
+```
+
+In my main *.vimrc* or *_vimrc* I have a directive to read any local settings file but not complain if there is not one present. This must come before the autocommands to load the syntax file.
+
+```vim
+silent! so .vimlocal
+```
+
+I do not like syntax colors getting in my way when looking at a diff. I also prefer all the text that is the same to fade into the background a bit.  For that purpose the *torte* colorscheme serves well. This code from my *.vimrc* selects *torte* and avoids syntax highlighting when we are running a diff, while implementing most of the options discussed above when we are not running a diff.
+
+
+```vim
+" Allow for local set/let of variables
+silent! so .vimlocal
+if &diff 
+    syntax off
+    colorscheme torte
+else
+    colorscheme lee
+    syntax enable
+    let plsql_fold = 1
+    au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg set filetype=plsql
+    au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg syntax on
+    " au Syntax plsql colorscheme lee
+    au Syntax plsql normal zR
+    au Syntax plsql set foldcolumn=2 "optional if you want to see choosable folds on the left
+endif
+```
+
+The vimdiff screenshot with *torte* is in [test/COLORS.md](test/COLORS.md).
+
+## Options
+
+Set these in your *.vimrc* before the syntax file loads. Defaults are 0. See also `:help plsql-options`.
+
+| Option | Default | Effect | Mode notes |
+| --- | --- | --- | --- |
+| `g:plsql_fold` | 0 | Enables syntax folding. `ftplugin/plsql.vim` sets `foldmethod=syntax`. | Must be set before the syntax file and ftplugin load. |
+| `g:plsql_disable_procedure_fold` | 0 | Skips PROCEDURE/FUNCTION folds. | Only used when `g:plsql_fold` is 1. Recommended if END statements omit the procedure name. |
+| `g:plsql_legacy_sql_keywords` | 0 | Restores the older SQL keyword split (`plsqlSQLKeyword`) and links `plsqlSymbol` to Normal. | Also keeps the older column-0 SQL*Plus `SET` rule. See [SQL*Plus syntax coverage](#sqlplus-syntax-coverage). |
+| `g:plsql_space_errors` | 0 | Highlights trailing whitespace and spaces before a tab. | The two `no_*` options below apply only when this is 1. |
+| `g:plsql_no_trail_space_error` | 0 | Skips trailing-whitespace errors. | Only when `g:plsql_space_errors` is 1. |
+| `g:plsql_no_tab_space_error` | 0 | Skips space-before-tab errors. | Only when `g:plsql_space_errors` is 1. |
+| `g:plsql_highlight_triggers` | 0 | Highlights `INSERTING`, `UPDATING`, and `DELETING` as trigger predicates. | |
+| `g:plsql_bracket_error` | 0 | Enables extra parenthesis and bracket error matching. | The syntax file notes this may have been copied from *c.vim*. |
 
 ## plsql.vim syntax file
 
@@ -36,25 +148,22 @@ for Oracle 9).
 
 Relative to the original *plsql.vim*, this update adds keywords and syntax through Oracle version 19c.  It fixes Q-quote operator syntax, exponential notation and assorted oddities, plus adds optional folding.
 
-It does away with trying to separate SQL from PL/SQL keywords unless *plsql_legacy_sql_keywords* is set.
+It does away with trying to separate SQL from PL/SQL keywords unless `g:plsql_legacy_sql_keywords` is set. See [Options](#options).
 
-Behavior was changed for highlight groups *plsqlSymbol* and *plsqlSQLKeyword*. If you want the original behavior, add the following to your *.vimrc* file:
+Behavior was changed for highlight groups *plsqlSymbol* and *plsqlSQLKeyword*. If you want the original behavior, set `g:plsql_legacy_sql_keywords` as described in [Options](#options).
 
-```vim
-let plsql_legacy_sql_keywords = 1
-```
 We also added highlighting for some *SqlPlus* commands and define variables. See [SQL*Plus syntax coverage](#sqlplus-syntax-coverage).
 
 ### Folding
 
-To turn on syntax folding, issue the following commands to enable folding and reload the syntax file:
+To turn on syntax folding, set `g:plsql_fold` as in [Options](#options) and reload the syntax file:
 
 ```vim
 :let plsql_fold = 1
 :set syntax=plsql
 ```
 
-If you habitually do not put the procedure/function name in the *END* statement of the definition, you might want to disable folding for procedures with:
+If you habitually do not put the procedure/function name in the *END* statement of the definition, you might want to disable folding for procedures with `g:plsql_disable_procedure_fold`. See [Options](#options).
 
 ```vim
 :let plsql_disable_procedure_fold = 1
@@ -171,7 +280,7 @@ Known limits:
 - The `REM` and named-command rules need a literal space after the command, or end of line. A tab after `PROMPT` or `REM` does not match. `SET` accepts any whitespace after `SET`.
 - Longer SQL*Plus spellings are not recognized: `REMARK`, `EXECUTE`, `COLUMN`. Other common commands such as `START`, `SPOOL`, `CONNECT`, and `!` host commands are not `plsqlSqlPlus*` groups.
 - `SET NULL =`, `SET COLSEP =`, and `SET &var ON` are misclassified. `NULL` and `COLSEP` look like assigned columns, and `&var` is not a documented setting name. Unknown settings such as `SET NOTASETTING ON` also stay SQL. New Oracle settings need adding to the list in `syntax/plsql.vim`.
-- If `g:plsql_legacy_sql_keywords` is set, `SET` uses the older column-0 exclusion rule from before the variable list (no leading whitespace). In that mode the `plsqlSQLKeyword` definitions override the SQL*Plus `SET` region, so `SET SERVEROUTPUT ON` highlights as ordinary SQL tokens. `WHENEVER` is also a legacy SQL keyword, so `WHENEVER SQLERROR EXIT` is not `plsqlSqlPlusCommand` in legacy mode. Other SQL*Plus commands, `@`/`@@`, `REM`, and substitution variables still highlight as above.
+- If `g:plsql_legacy_sql_keywords` is set, `SET` uses the older column-0 exclusion rule from before the variable list (no leading whitespace). In that mode the `plsqlSQLKeyword` definitions override the SQL*Plus `SET` region, so `SET SERVEROUTPUT ON` highlights as ordinary SQL tokens. `WHENEVER` is also a legacy SQL keyword, so `WHENEVER SQLERROR EXIT` is not `plsqlSqlPlusCommand` in legacy mode. Other SQL*Plus commands, `@`/`@@`, `REM`, and substitution variables still highlight as above. See [Options](#options).
 
 ## lee.vim color file
 
@@ -197,82 +306,35 @@ golden dumps, and how CI uses the `syntax-tests` check.
 bash test/run_tests.sh
 ```
 
-## Installation
+## Contributing
 
-The files are placed under your home directory. Do not put them in the common location under Program Files (or /usr/local/share unless you know what you are doing) because those can be clobbered by a reinstall or upgrade of vim.
+To report a bug, open an issue with a small SQL or PL/SQL sample that shows the highlighting or folding problem.
 
+To send a fix, run `bash test/run_tests.sh`, add a test case for the bug, run `bash test/run_tests.sh --update`, and review the snapshot diff. Then open a pull request. The `syntax-tests` check must pass.
 
-If you are on Unix, create directories *~/.vim/ftplugin*, *~/.vim/syntax* and *~/.vim/colors* if they do not already exist. On windows it is your %USERPROFILE% folder (usually C:\Users\YourLoginName) and below that *vimfiles/ftplugin*, *vimfiles/syntax*, *vimfiles/colors*.
+Please do not change legacy-mode behavior (`g:plsql_legacy_sql_keywords`) unless that is the bug you are fixing. These files are also submitted to Vim upstream.
 
-* Install *syntax/plsql.vim* into *~/.vim/syntax* (or *%USERPROFILE%/vimfiles/syntax* on Windows).
-* Install *ftplugin/plsql.vim* into *~/.vim/ftplugin* (or *%USERPROFILE%/vimfiles/ftplugin* on Windows).
-* If you want the colors file demonstrated in [test/COLORS.md](test/COLORS.md), install *colors/lee.vim* from the repository into *~/.vim/colors* (or *%USERPROFILE%/vimfiles/colors* on Windows).
+See [test/README.md](test/README.md) for the suite layout, dump updates, and how to add a test case.
 
-From a clone of this repository you can also run `bash install.sh`. That copies `syntax/plsql.vim` and `ftplugin/plsql.vim` into `~/.vim` on Linux and macOS, or into `~/vimfiles` in Git Bash on Windows, after backing up any existing copies under `~/.vim_plsql_backup/<YYYYMMDD-HHMMSS>/`. Override the destination with a directory argument or `--dest DIR`, the backup root with `--backup-dir DIR`, and use `--nvim` for `~/.config/nvim`. `bash install.sh --help` lists the options, including `--dry-run`. Putting this repository on Vim's `'runtimepath'` with a plugin manager still works.
+## Credits
 
-These configuration files can be used independently. *plsql.vim* works just fine with *elflord* and other color schemes that ship with vim. *lee.vim* uses some highlight groups the common color files do not while folding together some that the common color groups separate. This is discussed in [test/COLORS.md](test/COLORS.md).
+Maintainer: Lee Lindley.
 
-You might want to add the following to your *.vimrc* (or *_vimrc* file on windows):
+Previous maintainers of the syntax and ftplugin files: Jeff Lanzarotta, and before him C. Laurence Gonsalves.
 
-```vim
-syntax enable
-colorscheme lee
-au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg set filetype=plsql
-au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg syntax on
-```
+From the `syntax/plsql.vim` header:
 
-You could also make the colorscheme switch with an auto command upon syntax file load rather than setting it for all files. If so it would need to be after the line that turns syntax on. For example if you want colorscheme **elflord** for most files, but **lee** for Oracle files, then...
+- Timon Crouzen (TimonC) reported `plsqlUpdate` swallowing highlighting after `UPDATE` used outside `UPDATE ... SET`, contributed `test/update_non_dml.sql` (PR #6), fixed SQL*Plus `SET` with leading whitespace, and contributed `test/set.sql` whitespace and SQL `SET` cases (PR #9).
+- Lee Lindley used `get()` with default 0 instead of `exists()`, made procedure folding optional, updated keywords to 19c, refined quoting, separated reserved and non-reserved keywords and functions, revised folding, and distinguished SQL*Plus `SET` from SQL `SET` so UPDATE highlighting is not swallowed by a `plsqlUpdate` region.
+- Carsten Czarski added handling for typical SQL*Plus commands (`REM`, `START`, `HOST`, `SET`, and others) and error highlighting for non-breaking space.
+- Eugene Lysyonok added folding.
+- Geoff Evans and Bill Pribyl added 9i keywords.
+- Austin Ziegler added 8i+ features.
 
-```vim
-colorscheme elflord
-au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg set filetype=plsql
-au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg syntax on
-au Syntax plsql colorscheme lee
-```
+From the `ftplugin/plsql.vim` header:
 
-If you want to turn on folding, and optionally open all folds when the file is loaded (default when you turn on folding is to start with all folds closed), add the following to *.vimrc*.  The order matters. *plsql_fold* must be set before loading the syntax file and the auto command to open all folds (zR) must come after the auto commands to load the syntax file.
+- Enno Konfekt moved handling of optional syntax folding from the syntax file to the ftplugin.
 
-```vim
-let plsql_fold = 1
-" let plsql_disable_procedure_fold = 1
-au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg set filetype=plsql
-au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg syntax on
-au Syntax plsql colorscheme lee
-au Syntax plsql normal zR
-au Syntax plsql set foldcolumn=2 "optional if you want to see choosable folds on the left
-```
+## License
 
-As noted in the [Folding](#folding) section you may encounter files where vim takes a very long time to parse the syntax of a plsql file. The most likely cause is that the code author does not put procedure names on the closing END statement of the procedure. Although I do so religiously, many people do not. If I'm working on someone else's code I may put a project level *.vimlocal* file in the directory containing this variable setting:
-
-```vim
-:let plsql_disable_procedure_fold = 1
-```
-
-In my main *.vimrc* or *_vimrc* I have a directive to read any local settings file but not complain if there is not one present. This must come before the autocommands to load the syntax file.
-
-```vim
-silent! so .vimlocal
-```
-
-I do not like syntax colors getting in my way when looking at a diff. I also prefer all the text that is the same to fade into the background a bit.  For that purpose the *torte* colorscheme serves well. This code from my *.vimrc* selects *torte* and avoids syntax highlighting when we are running a diff, while implementing most of the options discussed above when we are not running a diff.
-
-
-```vim
-" Allow for local set/let of variables
-silent! so .vimlocal
-if &diff 
-    syntax off
-    colorscheme torte
-else
-    colorscheme lee
-    syntax enable
-    let plsql_fold = 1
-    au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg set filetype=plsql
-    au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg syntax on
-    " au Syntax plsql colorscheme lee
-    au Syntax plsql normal zR
-    au Syntax plsql set foldcolumn=2 "optional if you want to see choosable folds on the left
-endif
-```
-
-The vimdiff screenshot with *torte* is in [test/COLORS.md](test/COLORS.md).
+These files are distributed under the same terms as Vim itself (the Vim License; see `:help license`). The license text is in [LICENSE](LICENSE).

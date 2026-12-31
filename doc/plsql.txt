@@ -1,0 +1,171 @@
+*plsql.txt*	Oracle PL/SQL syntax highlighting for Vim
+
+		    PLSQL SYNTAX
+
+Author:  Lee Lindley
+License: Same terms as Vim itself (see |license|)
+
+This is the help for the PL/SQL syntax and filetype plugin in
+https://github.com/lee-lindley/vim_plsql_syntax
+
+==============================================================================
+1. Overview					*plsql.vim* *ft-plsql-syntax*
+
+The syntax file highlights Oracle SQL and PL/SQL.  It replaces the older
+|plsql| support that shipped with Vim 8 and earlier, which was last updated
+for Oracle 9.  Relative to that file, this update adds keywords and syntax
+through Oracle 19c, fixes Q-quote operator syntax and exponential notation,
+and adds optional folding.
+
+Vim's |syntax.txt| has no PL/SQL section and no |ft-plsql-syntax| tag.  SQL
+dialect notes live under |sql.vim| and |ft-sql-syntax|, which point to
+|ft_sql.txt|.  That file already defines |plsql| for the Oracle SQL dialect.
+This help uses distinct tags so it does not collide with |plsql|.
+
+The filetype plugin sets 'commentstring' and 'comments'.  When
+|g:plsql_fold| is 1 it also sets 'foldmethod' to syntax.
+
+After installing this help file, run >
+
+	:helptags ~/.vim/doc
+<
+or the matching doc directory for your runtime path.  Then >
+
+	:help plsql.txt
+	:help ft-plsql-syntax
+
+==============================================================================
+2. Options							*plsql-options*
+
+Set these in your vimrc before the syntax file loads.  Defaults are 0.
+
+							*g:plsql_fold*
+g:plsql_fold		Default 0.  Set to 1 to enable syntax folding.
+			ftplugin/plsql.vim then sets 'foldmethod' to syntax.
+			Must be set before the syntax file and ftplugin load.
+
+					*g:plsql_disable_procedure_fold*
+g:plsql_disable_procedure_fold
+			Default 0.  Set to 1 to skip PROCEDURE/FUNCTION
+			folds.  Useful when END statements omit the
+			procedure name, because the fold search can then
+			run to the end of the file.  Only used when
+			g:plsql_fold is 1.
+
+					*g:plsql_legacy_sql_keywords*
+g:plsql_legacy_sql_keywords
+			Default 0.  Set to 1 to restore the older split of
+			SQL keywords into the plsqlSQLKeyword group and to
+			link plsqlSymbol to Normal.  Legacy mode also keeps
+			the older column-0 SQL*Plus SET rule.  Do not
+			change legacy-mode highlighting unless you mean to.
+
+						*g:plsql_space_errors*
+g:plsql_space_errors	Default 0.  Set to 1 to highlight trailing
+			whitespace and spaces before a tab.
+
+					*g:plsql_no_trail_space_error*
+g:plsql_no_trail_space_error
+			Default 0.  When g:plsql_space_errors is 1, set
+			this to 1 to skip trailing-whitespace errors.
+
+					*g:plsql_no_tab_space_error*
+g:plsql_no_tab_space_error
+			Default 0.  When g:plsql_space_errors is 1, set
+			this to 1 to skip space-before-tab errors.
+
+					*g:plsql_highlight_triggers*
+g:plsql_highlight_triggers
+			Default 0.  Set to 1 to highlight INSERTING,
+			UPDATING, and DELETING as trigger predicates.
+
+						*g:plsql_bracket_error*
+g:plsql_bracket_error	Default 0.  Set to 1 to enable extra parenthesis
+			and bracket error matching.  The syntax file notes
+			that this code may have been copied from c.vim.
+
+Example: >
+
+	let g:plsql_fold = 1
+	let g:plsql_legacy_sql_keywords = 0
+<
+==============================================================================
+3. Folding						*plsql-folding*
+
+Folding is off unless |g:plsql_fold| is 1.  Folding is defined for
+procedures and functions, multi-line comments, multi-line strings including
+Q-quotes, BEGIN ... END blocks, CASE, IF, LOOP, CURSOR, parenthesis groups,
+SELECT ... FROM, and UPDATE/MERGE SET assignment lists.
+
+Procedure and function folding requires the procedure name on the END
+statement.  See |g:plsql_disable_procedure_fold|.
+
+==============================================================================
+4. SQL*Plus						*plsql-sqlplus*
+
+The syntax file highlights a subset of SQL*Plus.  Matching is case
+insensitive.
+
+SET followed by a documented SQL*Plus system variable is highlighted as a
+SQL*Plus command in regular mode.  Leading whitespace and documented
+abbreviations are allowed.  A column named like a setting stays SQL when it
+is assigned a value.
+
+These commands are highlighted when they start at column 0 and are followed
+by a space, or stand alone at end of line: >
+
+	PROMPT DEFINE ACCEPT EXEC HOST SHOW VAR VARIABLE COL WHENEVER TIMING
+	REM
+<
+REM is a comment.  @file and @@file are run-file commands at column 0.
+Substitution variables &name and &&name are highlighted, including inside
+strings and comments.  A lone / is an operator, not a SQL*Plus group.
+
+Limits:~
+- Commands other than SET must start at column 0.
+- REM and the named commands need a literal space, or end of line.  A tab
+  does not match.
+- REMARK, EXECUTE, COLUMN, START, SPOOL, CONNECT, and ! host commands are
+  not SQL*Plus groups.
+- SET NULL =, SET COLSEP =, and SET &var ON are misclassified.
+- New Oracle SET variables must be added to the list in syntax/plsql.vim.
+- With |g:plsql_legacy_sql_keywords|, SET uses the older column-0 rule and
+  then highlights as ordinary SQL tokens.  WHENEVER is also a legacy SQL
+  keyword in that mode.
+
+==============================================================================
+5. Installation						*plsql-install*
+
+Copy the files under your home Vim directory, not under Program Files or
+/usr/local/share, because a Vim upgrade can overwrite those.
+
+Unix: >
+	syntax/plsql.vim	~/.vim/syntax/plsql.vim
+	ftplugin/plsql.vim	~/.vim/ftplugin/plsql.vim
+	doc/plsql.txt		~/.vim/doc/plsql.txt
+	colors/lee.vim		~/.vim/colors/lee.vim
+<
+Windows uses %USERPROFILE%\vimfiles instead of ~/.vim.
+
+From a clone of the repository: >
+
+	bash install.sh
+	bash install.sh --help
+<
+install.sh copies the syntax, ftplugin, and help files, backs up existing
+copies, and runs :helptags on the destination doc directory.  Use --no-doc
+to skip the help file.  --dry-run prints the actions without changing files.
+
+Putting the repository on 'runtimepath' with a plugin manager also works.
+After that, generate help tags for the plugin doc directory.
+
+A minimal vimrc: >
+
+	syntax enable
+	au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg
+		\ set filetype=plsql
+	au BufNewFile,BufRead *.sql,*.pls,*.tps,*.tpb,*.pks,*.pkb,*.pkg,*.trg
+		\ syntax on
+<
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
