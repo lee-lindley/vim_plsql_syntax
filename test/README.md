@@ -24,11 +24,12 @@ state the intended behavior of those cases and of the ftplugin options.
 ```
 test/
   README.md                 this file
+  COLORS.md                 lee.vim notes and README screenshots
   run_tests.sh              runner; exits non-zero on any failure
   common.vim                shared headless setup
   dump_syntax.vim           writes one golden dump per input and mode
   assert_syntax.vim         focused assertions
-  plsql.pls                 existing sample inputs; also used for README screenshots
+  plsql.pls                 existing sample inputs; also used for COLORS.md screenshots
   select_fold.sql
   set.sql
   update.sql
@@ -41,8 +42,10 @@ test/
   failed/                   current dumps and diffs after a failure; not committed
 ```
 
-The existing `*.sql` and `*.pls` inputs stay in `test/` so the root README
-screenshots remain easy to find. Their contents are not modified by this suite.
+The existing `*.sql` and `*.pls` inputs stay in `test/` so the screenshots in
+[COLORS.md](COLORS.md) remain easy to find. Their contents are not modified by
+this suite. Color and screenshot notes that used to live in the root README
+are in [COLORS.md](COLORS.md).
 
 ## How to run locally
 

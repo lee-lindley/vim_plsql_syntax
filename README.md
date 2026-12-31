@@ -14,24 +14,15 @@ Repository includes
 
 - [plsql.vim syntax file](#plsqlvim-syntax-file)
     - [Folding](#folding)
-        - [Procedures and Functions](#procedures-and-functions)
+        - [Procedures and Functions](#procedures-and-functions-folding)
         - [Parentheses Folding](#parentheses-folding)
         - [*SELECT*/*FROM* Folding](#selectfrom-folding)
         - [*UPDATE/MERGE SET* Folding](#updatemerge-set-folding)
+    - [SQL*Plus syntax coverage](#sqlplus-syntax-coverage)
 - [lee.vim color file](#leevim-color-file)
 - [Screenshots](#screenshots)
-    - [New PL/SQL syntax file with *lee.vim* color file](#new-plsql-syntax-file-with-leevim-color-file)
-    - [Original PL/SQL syntax file with *lee.vim* color file](#original-plsql-syntax-file-with-leevim-color-file)
-    - [New PL/SQL syntax file using legacy setting with *lee.vim* color file](#new-plsql-syntax-file-using-legacy-setting-with-leevim-color-file)
-    - [New PL/SQL syntax file with *elflord.vim* color file](#new-plsql-syntax-file-with-elflordvim-color-file)
-    - [Original PL/SQL syntax file with *elflord.vim* color file](#original-plsql-syntax-file-with-elflordvim-color-file)
-    - [New PL/SQL syntax file using legacy setting with *elflord.vim* color file](#new-plsql-syntax-file-using-legacy-setting-with-elflordvim-color-file)
-    - [New PL/SQL syntax file with *ron.vim* color file](#new-plsql-syntax-file-with-ronvim-color-file)
-    - [Original PL/SQL syntax file with *ron.vim* color file](#original-plsql-syntax-file-with-ronvim-color-file)
-    - [New PL/SQL syntax file using legacy setting with *ron.vim* color file](#new-plsql-syntax-file-using-legacy-setting-with-ronvim-color-file)
-    - [Screenshot Demonstrating Fold Column](#screenshot-demonstrating-fold-column)
-- [Installation](#installation)
 - [Tests](#tests)
+- [Installation](#installation)
 
 
 ## plsql.vim syntax file
@@ -41,7 +32,7 @@ for Oracle 9).
 
 > Release v20220821_1.4 (tag r1.4) of this syntax file was submitted to the *vim* maintainers for inclusion in *vim* version 9.
 
-> Release v20220924_1.5 (tag r1.5) of this syntax file was submitted to the *vim* maintainers for inclusion in *vim* verison 9.
+> Release v20220924_1.5 (tag r1.5) of this syntax file was submitted to the *vim* maintainers for inclusion in *vim* version 9.
 
 Relative to the original *plsql.vim*, this update adds keywords and syntax through Oracle version 19c.  It fixes Q-quote operator syntax, exponential notation and assorted oddities, plus adds optional folding.
 
@@ -52,7 +43,7 @@ Behavior was changed for highlight groups *plsqlSymbol* and *plsqlSQLKeyword*. I
 ```vim
 let plsql_legacy_sql_keywords = 1
 ```
-We also added highlighting for some *SqlPlus* commands and define variables.
+We also added highlighting for some *SqlPlus* commands and define variables. See [SQL*Plus syntax coverage](#sqlplus-syntax-coverage).
 
 ### Folding
 
@@ -157,99 +148,44 @@ Other components of a *MERGE* are inside parentheses which can be folded.
 
 If the term that ends the *SET* assignments is on a separate line, then it is not included in the fold.  This is similar to the discussion about *FROM* in [*SELECT*/*FROM* Folding](#selectfrom-folding).
 
+### SQL*Plus syntax coverage
+
+The syntax file highlights a subset of SQL*Plus. Matching is case insensitive. Commands below are the `plsqlSqlPlus*` rules in `syntax/plsql.vim`. A trailing backslash continues the command or `REM` comment onto the next line.
+
+| Construct | What is highlighted | Notes |
+| --- | --- | --- |
+| `SET` *documented system variable* | whole line as `plsqlSqlPlusCommand` | Regular mode only. Leading whitespace is allowed. Abbreviations follow Oracle's SQL*Plus *SET System Variable Summary* (for example `SET pages 0`, `SET serverout on`). A column named like a setting stays SQL when it is assigned a value, including `SET time = SYSDATE` and `SET time` with `=` on the next line. `SET` itself is not abbreviated. |
+| `PROMPT`, `DEFINE`, `ACCEPT`, `EXEC`, `HOST`, `SHOW`, `VAR`, `VARIABLE`, `COL`, `WHENEVER`, `TIMING` | whole line as `plsqlSqlPlusCommand` | Must start at column 0. After the command name the next character must be a literal space, or the command may stand alone at end of line. |
+| `REM` | whole line as `plsqlSqlPlusCommentL` | Same column-0 and space-or-end-of-line rule. Todo words inside the comment are still highlighted. |
+| `@` *file*, `@@` *file* | whole line as `plsqlSqlPlusRunFile` | Must start at column 0. No space is required after `@` or `@@`. |
+| `&`*name*, `&&`*name* | `plsqlSqlPlusDefine` | Optional trailing `.`. Also highlighted inside string literals and comments. |
+| `/` on its own line | `plsqlOperator` | The SQL*Plus statement terminator is not a `plsqlSqlPlus*` group. |
+
+`SET` in regular mode matches only when the next word is one of these documented settings, or a documented abbreviation of one: APPINFO, ARRAYSIZE, AUTOCOMMIT, AUTOPRINT, AUTORECOVERY, AUTOTRACE, BLOCKTERMINATOR, CMDSEP, COLINVISIBLE, COLSEP, CONCAT, COPYCOMMIT, COPYTYPECHECK, DEFINE, DESCRIBE, ECHO, EDITFILE, EMBEDDED, ERRORDETAILS, ERRORLOGGING, ESCAPE, ESCCHAR, EXITCOMMIT, FEEDBACK, FLAGGER, FLUSH, HEADING, HEADSEP, HISTORY, INSTANCE, JSONPRINT, LINESIZE, LOBOFFSET, LOBPREFETCH, LOGSOURCE, LONG, LONGCHUNKSIZE, MARKUP, NEWPAGE, NULL, NUMFORMAT, NUMWIDTH, PAGESIZE, PAUSE, RECSEP, RECSEPCHAR, ROWLIMIT, ROWPREFETCH, SECUREDCOL, SERVEROUTPUT, SHIFTINOUT, SHOWMODE, SQLBLANKLINES, SQLCASE, SQLCONTINUE, SQLNUMBER, SQLPLUSCOMPATIBILITY, SQLPREFIX, SQLPROMPT, SQLTERMINATOR, STATEMENTCACHE, SUFFIX, TAB, TERMOUT, TIME, TIMING, TRIMOUT, TRIMSPOOL, UNDERLINE, VERIFY, WRAP, XMLOPTIMIZATIONCHECK, XQUERY.
+
+SQL `SET` stays SQL: `SET TRANSACTION`, `SET CONSTRAINTS`, `SET ROLE`, `UPDATE ... SET`, and a bare `SET` at the start of an assignment list.
+
+Known limits:
+
+- SQL*Plus commands other than `SET` must start at column 0. Indented `PROMPT`, `DEFINE`, `REM`, `@file`, and similar lines are ordinary SQL/PL/SQL tokens.
+- The `REM` and named-command rules need a literal space after the command, or end of line. A tab after `PROMPT` or `REM` does not match. `SET` accepts any whitespace after `SET`.
+- Longer SQL*Plus spellings are not recognized: `REMARK`, `EXECUTE`, `COLUMN`. Other common commands such as `START`, `SPOOL`, `CONNECT`, and `!` host commands are not `plsqlSqlPlus*` groups.
+- `SET NULL =`, `SET COLSEP =`, and `SET &var ON` are misclassified. `NULL` and `COLSEP` look like assigned columns, and `&var` is not a documented setting name. Unknown settings such as `SET NOTASETTING ON` also stay SQL. New Oracle settings need adding to the list in `syntax/plsql.vim`.
+- If `g:plsql_legacy_sql_keywords` is set, `SET` uses the older column-0 exclusion rule from before the variable list (no leading whitespace). In that mode the `plsqlSQLKeyword` definitions override the SQL*Plus `SET` region, so `SET SERVEROUTPUT ON` highlights as ordinary SQL tokens. `WHENEVER` is also a legacy SQL keyword, so `WHENEVER SQLERROR EXIT` is not `plsqlSqlPlusCommand` in legacy mode. Other SQL*Plus commands, `@`/`@@`, `REM`, and substitution variables still highlight as above.
+
 ## lee.vim color file
 
-The colors file *lee.vim* is a Black background theme.
+The colors file *lee.vim* is a Black background theme. It separates *Numbers* and *Boolean*, *Constant* (strings) and *Character* (double quoted identifiers), and folds *Repeat* and *Conditional* into *Statement*.
 
-*lee.vim* provides separate colors for *Numbers* and *Boolean*, *Constant* (strings) and *Character* (double quoted identifiers) while the common color files combine them. 
+The rationale for those choices, and screenshots with *lee.vim*, *elflord.vim*, and *ron.vim*, including the original syntax file and the legacy setting, are in [test/COLORS.md](test/COLORS.md).
 
-> The rational for separating *Character* to a different color is that double quoted literal strings are mapped to *Character*.
-> Double Quoted literals in SQL are identifiers (object names) that are case sensitive and may contain spaces. Since they are really
-> table and column names, or column aliases, in your program rather than string literal data, they deserve a color
-> closer to what you use for *Normal*. *lee.vim* makes them Cyan which is close to the Electric Blue of *Normal*.
-
-*lee.vim* folds *Repeat* and *Conditional* groups into *Statement* while the common color files show them in a different color.
-
-I use the same color scheme via a [ruby-rouge plsql lexer](https://lee-lindley.github.io/plsql/sql/2022/03/20/Ruby-Rouge-Lexer-PLSQL.html) in [my blog](https://lee-lindley.github.io/).
+| New PL/SQL syntax file with *lee.vim* |
+|:--:|
+| ![screenshot1_new_lee.gif](images/screenshot1_new_lee.gif) |
 
 ## Screenshots
 
-### New PL/SQL syntax file with *lee.vim* color file
-
-SQL and PL/SQL keywords are the same color. You can choose separate colors for Oracle Reserved keywords from Oracle non-Reserved keywords if desired (Statement, Keyword), but we do not try to separate SQL and PL/SQL keywords. The original implementation did so without considering context (which would greatly complicate the lexer), and the result seems more distracting than useful.  You can get it back with the *legacy* setting discussed above if you prefer it.
-
-| Screenshots 2 |
-|:--:|
-| ![screenshot1_new_lee.gif](images/screenshot1_new_lee.gif) |
-| ![screenshot2_new_lee.gif](images/screenshot2_new_lee.gif) |
-
-### Original PL/SQL syntax file with *lee.vim* color file
-
-Notice the distinction between some SQL keywords and others. Also note some parsing is broken, in particular the Q-quote operator (q'!text!').
-
-| Screenshots 3 |
-|:--:|
-| ![screenshot1_original_lee.gif](images/screenshot1_original_lee.gif) |
-| ![screenshot2_original_lee.gif](images/screenshot2_original_lee.gif) |
-
-### New PL/SQL syntax file using legacy setting with *lee.vim* color file
-
-Much of it matches up with the original with better parsing of literals and support for more Oracle syntax and keywords.
-
-| Screenshots 4 |
-|:--:|
-| ![screenshot1_new_legacy_lee.gif](images/screenshot1_new_legacy_lee.gif) |
-| ![screenshot2_new_legacy_lee.gif](images/screenshot2_new_legacy_lee.gif) |
-
-### New PL/SQL syntax file with *elflord.vim* color file
-
-| Screenshots 5 |
-|:--:|
-| ![screenshot1_new_elflord.gif](images/screenshot1_new_elflord.gif) |
-| ![screenshot2_new_elflord.gif](images/screenshot2_new_elflord.gif) |
-
-### Original PL/SQL syntax file with *elflord.vim* color file
-
-| Screenshots 6 |
-|:--:|
-| ![screenshot1_original_elflord.gif](images/screenshot1_original_elflord.gif) |
-| ![screenshot2_original_elflord.gif](images/screenshot2_original_elflord.gif) |
-
-### New PL/SQL syntax file using legacy setting with *elflord.vim* color file
-
-| Screenshots 7 |
-|:--:|
-| ![screenshot1_new_legacy_elflord.gif](images/screenshot1_new_legacy_elflord.gif) |
-| ![screenshot2_new_legacy_elflord.gif](images/screenshot2_new_legacy_elflord.gif) |
-
-### New PL/SQL syntax file with *ron.vim* color file
-
-| Screenshots 8 |
-|:--:|
-| ![screenshot1_new_ron.gif](images/screenshot1_new_ron.gif) |
-| ![screenshot2_new_ron.gif](images/screenshot2_new_ron.gif) |
-
-### Original PL/SQL syntax file with *ron.vim* color file
-
-| Screenshots 9 |
-|:--:|
-| ![screenshot1_original_ron.gif](images/screenshot1_original_ron.gif) |
-| ![screenshot2_original_ron.gif](images/screenshot2_original_ron.gif) |
-
-### New PL/SQL syntax file using legacy setting with *ron.vim* color file
-
-| Screenshots 10|
-|:--:|
-| ![screenshot1_new_legacy_ron.gif](images/screenshot1_new_legacy_ron.gif) |
-| ![screenshot2_new_legacy_ron.gif](images/screenshot2_new_legacy_ron.gif) |
-
-### Screenshot Demonstrating Fold Column
-
-The file used to produce this screenshot is *select_fold.sql* in the *test* folder.
-
-| Screenshot 11 - Fold Demonstration|
-|:--:|
-| ![screenshot_select_fold.gif](images/screenshot_select_fold.gif) |
+Comparison screenshots of the new syntax file, the original *plsql.vim*, and the legacy setting, plus fold-column and vimdiff examples, live in [test/COLORS.md](test/COLORS.md). Those images are taken from the sample inputs in the *test* folder.
 
 ## Tests
 
@@ -270,11 +206,11 @@ If you are on Unix, create directories *~/.vim/ftplugin*, *~/.vim/syntax* and *~
 
 * Install *syntax/plsql.vim* into *~/.vim/syntax* (or *%USERPROFILE%/vimfiles/syntax* on Windows).
 * Install *ftplugin/plsql.vim* into *~/.vim/ftplugin* (or *%USERPROFILE%/vimfiles/ftplugin* on Windows).
-* If you want the colors file demonstrated in this README, install *colors/lee.vim* from the repository into *~/.vim/colors* (or *%USERPROFILE%/vimfiles/colors* on Windows).
+* If you want the colors file demonstrated in [test/COLORS.md](test/COLORS.md), install *colors/lee.vim* from the repository into *~/.vim/colors* (or *%USERPROFILE%/vimfiles/colors* on Windows).
 
 From a clone of this repository you can also run `bash install.sh`. That copies `syntax/plsql.vim` and `ftplugin/plsql.vim` into `~/.vim` on Linux and macOS, or into `~/vimfiles` in Git Bash on Windows, after backing up any existing copies under `~/.vim_plsql_backup/<YYYYMMDD-HHMMSS>/`. Override the destination with a directory argument or `--dest DIR`, the backup root with `--backup-dir DIR`, and use `--nvim` for `~/.config/nvim`. `bash install.sh --help` lists the options, including `--dry-run`. Putting this repository on Vim's `'runtimepath'` with a plugin manager still works.
 
-These configuration files can be used independently. *plsql.vim* works just fine with *elflord* and other color schemes that ship with vim. *lee.vim* uses some highlight groups the common color files do not while folding together some that the common color groups separate. This is discussed in section [lee.vim color file](#leevim-color-file).
+These configuration files can be used independently. *plsql.vim* works just fine with *elflord* and other color schemes that ship with vim. *lee.vim* uses some highlight groups the common color files do not while folding together some that the common color groups separate. This is discussed in [test/COLORS.md](test/COLORS.md).
 
 You might want to add the following to your *.vimrc* (or *_vimrc* file on windows):
 
@@ -338,6 +274,5 @@ else
     au Syntax plsql set foldcolumn=2 "optional if you want to see choosable folds on the left
 endif
 ```
-| Screenshot 12 - vimdiff with *torte* colorscheme and no syntax highlighting |
-|:--:|
-| ![screenshot_diff.gif](images/screenshot_diff.gif) |
+
+The vimdiff screenshot with *torte* is in [test/COLORS.md](test/COLORS.md).
