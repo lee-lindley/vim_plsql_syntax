@@ -710,7 +710,7 @@ if get(g:,"plsql_legacy_sql_keywords",0) == 1
 else
     " SQL*Plus SET followed by a documented SQL*Plus system variable.
     " Abbreviations match Oracle SQL*Plus SET System Variable Summary.
-    let s:plsqlSetVars = [
+    let s:plsqlSqlPlusSetVars = [
           \ 'APPI\%[NFO]', 'ARRAY\%[SIZE]', 'AUTO\%[COMMIT]', 'AUTOP\%[RINT]', 'AUTORECOVERY',
           \ 'AUTOT\%[RACE]', 'BLO\%[CKTERMINATOR]', 'CMDS\%[EP]', 'COLINVI\%[SIBLE]', 'COLSEP',
           \ 'CON\%[CAT]', 'COPYC\%[OMMIT]', 'COPYTYPECHECK', 'DEF\%[INE]', 'DESCRIBE',
@@ -727,12 +727,12 @@ else
           \ 'TIMI\%[NG]', 'TRIM\%[OUT]', 'TRIMS\%[POOL]', 'UND\%[ERLINE]', 'VER\%[IFY]',
           \ 'WRA\%[P]', 'XMLOPT\%[IMIZATIONCHECK]', 'XQUERY',
           \ ]
-    let s:plsqlSetPattern = '^\s*SET\>\s\+\<\(' . join(s:plsqlSetVars, '\|') . '\)\>'
+    let s:plsqlSqlPlusSetPattern = '^\s*SET\>\s\+\<\(' . join(s:plsqlSqlPlusSetVars, '\|') . '\)\>'
     " A column named like a SQL*Plus setting is SQL if it is assigned a value.
-    let s:plsqlSetPattern .= '\(\(\.\([a-z][a-z0-9$_#]*\|"[^"]*"\)\)*\_s*=\)\@!'
-    let s:plsqlSetPattern .= '\(\s*\(\/\*.\{-}\*\/\|--.*\n\)\_s*=\)\@!'
-    exe 'syn region plsqlSqlPlusCommand start=+' . s:plsqlSetPattern . '+ skip="\\$" end="$" keepend extend'
-    unlet s:plsqlSetVars s:plsqlSetPattern
+    let s:plsqlSqlPlusSetPattern .= '\(\(\.\([a-z][a-z0-9$_#]*\|"[^"]*"\)\)*\_s*=\)\@!'
+    let s:plsqlSqlPlusSetPattern .= '\(\s*\(\/\*.\{-}\*\/\|--.*\n\)\_s*=\)\@!'
+    exe 'syn region plsqlSqlPlusCommand start=+' . s:plsqlSqlPlusSetPattern . '+ skip="\\$" end="$" keepend extend'
+    unlet s:plsqlSqlPlusSetVars s:plsqlSqlPlusSetPattern
 endif
 syn region plsqlSqlPlusRunFile  start="^\(@\|@@\)" skip="\\$" end="$" keepend extend
 
