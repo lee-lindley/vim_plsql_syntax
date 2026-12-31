@@ -4,11 +4,13 @@
 " Previous Maintainer: Jeff Lanzarotta (jefflanzarotta at yahoo dot com)
 " Previous Maintainer: C. Laurence Gonsalves (clgonsal@kami.com)
 " URL: https://github.com/lee-lindley/vim_plsql_syntax
-" Last Change: Dec 28, 2026   
+" Last Change: Dec 31, 2026
 " History  Timon Crouzen (TimonC)
 "               report plsqlUpdate swallowing highlighting after UPDATE
 "               used outside UPDATE ... SET; contribute
 "               test/update_non_dml.sql regression tests (PR #6)
+"               fix SQL*Plus SET with leading whitespace; contribute
+"               test/set.sql whitespace and SQL SET cases (PR #9)
 "          Lee Lindley (lee dot lindley at gmail dot com)
 "               use get with default 0 instead of exists per Bram suggestion
 "               make procedure folding optional
@@ -692,14 +694,46 @@ syn match plsqlCase "\<CASE\>"
 
 syn region plsqlSqlPlusCommentL start="^\(REM\)\( \|$\)" skip="\\$" end="$" keepend extend contains=@plsqlCommentGroup,plsqlSpaceError,plsqlIllegalSpace
 syn region plsqlSqlPlusCommand  start="^\(DEFINE\|PROMPT\|ACCEPT\|EXEC\|HOST\|SHOW\|VAR\|VARIABLE\|COL\|WHENEVER\|TIMING\)\( \|$\)" skip="\\$" end="$" keepend extend
-" SQL*Plus SET is split out so a column-0 SQL SET clause is not treated as a
-" SQL*Plus command. Exclude:
-"   SET (a, b) = ...
-"   SET TRANSACTION / CONSTRAINTS / ROLE
-"   SET col = ... , SET t.col = ... , SET "Quoted Col" = ...
-"   SET col <newline> = ...
-" Bare SET on its own line is SQL (UPDATE/MERGE), not SQL*Plus.
-syn region plsqlSqlPlusCommand  start="^\s*SET\(\s\+\)\@>\%((\|\<\(TRANSACTION\|CONSTRAINTS\|ROLE\)\>\|\%(\%([a-z][a-z0-9$_#]*\|\"\%([^\"]\|\"\"\)*\"\)\%(\.\%([a-z][a-z0-9$_#]*\|\"\%([^\"]\|\"\"\)*\"\)\)*\)\_s*=\)\@!" skip="\\$" end="$" keepend extend
+" SQL*Plus SET is split out so a SQL SET clause is not treated as a SQL*Plus
+" command. Legacy mode keeps the exclusion rule from before the variable list.
+" Regular mode uses a positive list of documented SQL*Plus system variables:
+" excluding SQL forms broke on backtracking when SET was followed by extra
+" whitespace, and a growing list of SQL SET forms still missed valid SQL.
+if get(g:,"plsql_legacy_sql_keywords",0) == 1
+    " Exclude:
+    "   SET (a, b) = ...
+    "   SET TRANSACTION / CONSTRAINTS / ROLE
+    "   SET col = ... , SET t.col = ... , SET "Quoted Col" = ...
+    "   SET col <newline> = ...
+    " Bare SET on its own line is SQL (UPDATE/MERGE), not SQL*Plus.
+    syn region plsqlSqlPlusCommand  start="^SET\s\+\%((\|\<\(TRANSACTION\|CONSTRAINTS\|ROLE\)\>\|\%(\%([a-z][a-z0-9$_#]*\|\"\%([^\"]\|\"\"\)*\"\)\%(\.\%([a-z][a-z0-9$_#]*\|\"\%([^\"]\|\"\"\)*\"\)\)*\)\_s*=\)\@!" skip="\\$" end="$" keepend extend
+else
+    " SQL*Plus SET followed by a documented SQL*Plus system variable.
+    " Abbreviations match Oracle SQL*Plus SET System Variable Summary.
+    let s:plsqlSetVars = [
+          \ 'APPI\%[NFO]', 'ARRAY\%[SIZE]', 'AUTO\%[COMMIT]', 'AUTOP\%[RINT]', 'AUTORECOVERY',
+          \ 'AUTOT\%[RACE]', 'BLO\%[CKTERMINATOR]', 'CMDS\%[EP]', 'COLINVI\%[SIBLE]', 'COLSEP',
+          \ 'CON\%[CAT]', 'COPYC\%[OMMIT]', 'COPYTYPECHECK', 'DEF\%[INE]', 'DESCRIBE',
+          \ 'ECHO', 'EDITF\%[ILE]', 'EMB\%[EDDED]', 'ERRORDETAILS', 'ERRORL\%[OGGING]',
+          \ 'ESC\%[APE]', 'ESCCHAR', 'EXITC\%[OMMIT]', 'FEED\%[BACK]', 'FLAGGER',
+          \ 'FLU\%[SH]', 'HEA\%[DING]', 'HEADS\%[EP]', 'HIST\%[ORY]', 'INSTANCE',
+          \ 'JSONPRINT', 'LIN\%[ESIZE]', 'LOBOF\%[FSET]', 'LOBPREFETCH', 'LOGSOURCE',
+          \ 'LONG', 'LONGC\%[HUNKSIZE]', 'MARK\%[UP]', 'NEWP\%[AGE]', 'NULL',
+          \ 'NUMF\%[ORMAT]', 'NUM\%[WIDTH]', 'PAGES\%[IZE]', 'PAU\%[SE]', 'RECSEP',
+          \ 'RECSEPCHAR', 'ROWLIMIT', 'ROWPREFETCH', 'SECUREDCOL', 'SERVEROUT\%[PUT]',
+          \ 'SHIFT\%[INOUT]', 'SHOW\%[MODE]', 'SQLBL\%[ANKLINES]', 'SQLC\%[ASE]', 'SQLCO\%[NTINUE]',
+          \ 'SQLN\%[UMBER]', 'SQLPLUSCOMPAT\%[IBILITY]', 'SQLPRE\%[FIX]', 'SQLP\%[ROMPT]', 'SQLT\%[ERMINATOR]',
+          \ 'STATEMENTC\%[ACHE]', 'SUF\%[FIX]', 'TAB', 'TERM\%[OUT]', 'TI\%[ME]',
+          \ 'TIMI\%[NG]', 'TRIM\%[OUT]', 'TRIMS\%[POOL]', 'UND\%[ERLINE]', 'VER\%[IFY]',
+          \ 'WRA\%[P]', 'XMLOPT\%[IMIZATIONCHECK]', 'XQUERY',
+          \ ]
+    let s:plsqlSetPattern = '^\s*SET\>\s\+\<\(' . join(s:plsqlSetVars, '\|') . '\)\>'
+    " A column named like a SQL*Plus setting is SQL if it is assigned a value.
+    let s:plsqlSetPattern .= '\(\(\.\([a-z][a-z0-9$_#]*\|"[^"]*"\)\)*\_s*=\)\@!'
+    let s:plsqlSetPattern .= '\(\s*\(\/\*.\{-}\*\/\|--.*\n\)\_s*=\)\@!'
+    exe 'syn region plsqlSqlPlusCommand start=+' . s:plsqlSetPattern . '+ skip="\\$" end="$" keepend extend'
+    unlet s:plsqlSetVars s:plsqlSetPattern
+endif
 syn region plsqlSqlPlusRunFile  start="^\(@\|@@\)" skip="\\$" end="$" keepend extend
 
 if get(g:,"plsql_fold",0) == 1

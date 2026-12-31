@@ -13,6 +13,8 @@ Catch highlighting and folding regressions such as the `plsqlUpdate` bug fixed
 in PR #6 and PR #7: a non-DML `UPDATE` (`FOR UPDATE`, `GRANT UPDATE`, trigger
 `BEFORE UPDATE`, and similar) could swallow highlighting for the rest of the
 file, and a column-0 SQL `SET` clause could be treated as a SQL*Plus command.
+`set.sql` also covers SQL*Plus `SET` whitespace, Timon's SQL `SET` cases from
+PR #9, and SQL*Plus-looking text inside quoted strings.
 
 Golden dumps catch any change in group names or fold levels. Focused assertions
 state the intended behavior of those cases and of the ftplugin options.
@@ -137,7 +139,19 @@ Vim, those setup lines can be added there.
 - Multi-line SQL `UPDATE ... SET` and `MERGE ... UPDATE SET` lines are not
   `plsqlSqlPlusCommand`.
 - In default and fold mode, SQL*Plus commands such as `SET SERVEROUTPUT ON`
-  are `plsqlSqlPlusCommand`.
+  are `plsqlSqlPlusCommand`, including indented and lowercase forms and
+  documented abbreviations such as `SET pages 0`.
+- Timon's SQL `SET` cases in `set.sql` (`SET TRANSACTION`, `ALTER SESSION SET`,
+  `SET order1`, and similar) are not SQL*Plus. Bare `SET` with trailing
+  whitespace and a column named like a setting (`SET time = SYSDATE`) are SQL.
+- SQL*Plus-looking text inside quoted strings, including multi-line `'...'`
+  and `q'[...]'` / `q'{...}'` continuation lines that start with `SET`,
+  `PROMPT`, `@file`, `DEFINE`, `REM`, or `WHENEVER`, stays `plsqlStringLiteral`
+  and is never `plsqlSqlPlusCommand`, `plsqlSqlPlusRunFile`, or
+  `plsqlSqlPlusCommentL`.
+- Known remaining misses are listed as expected exceptions, not as intended
+  highlighting: `SET NULL =`, `SET COLSEP =`, `SET &var ON`, and unknown
+  settings.
 - Non-DML `UPDATE` in `GRANT`, `AUDIT`, `FOR UPDATE`, and triggers does not
   swallow the following statement, and `plsqlUpdate` does not appear.
 - In fold mode, `GRANT UPDATE` stays at fold level 0, a multi-line
