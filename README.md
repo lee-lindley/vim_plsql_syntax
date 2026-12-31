@@ -272,6 +272,8 @@ If you are on Unix, create directories *~/.vim/ftplugin*, *~/.vim/syntax* and *~
 * Install *ftplugin/plsql.vim* into *~/.vim/ftplugin* (or *%USERPROFILE%/vimfiles/ftplugin* on Windows).
 * If you want the colors file demonstrated in this README, install *colors/lee.vim* from the repository into *~/.vim/colors* (or *%USERPROFILE%/vimfiles/colors* on Windows).
 
+From a clone of this repository you can also run `bash install.sh`. That copies `syntax/plsql.vim` and `ftplugin/plsql.vim` into `~/.vim` on Linux and macOS, or into `~/vimfiles` in Git Bash on Windows, after backing up any existing copies under `~/.vim_plsql_backup/<YYYYMMDD-HHMMSS>/`. Override the destination with a directory argument or `--dest DIR`, the backup root with `--backup-dir DIR`, and use `--nvim` for `~/.config/nvim`. `bash install.sh --help` lists the options, including `--dry-run`. Putting this repository on Vim's `'runtimepath'` with a plugin manager still works.
+
 These configuration files can be used independently. *plsql.vim* works just fine with *elflord* and other color schemes that ship with vim. *lee.vim* uses some highlight groups the common color files do not while folding together some that the common color groups separate. This is discussed in section [lee.vim color file](#leevim-color-file).
 
 You might want to add the following to your *.vimrc* (or *_vimrc* file on windows):
