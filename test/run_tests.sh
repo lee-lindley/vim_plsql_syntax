@@ -120,6 +120,7 @@ INPUTS=(
   update.sql
   update_non_dml.sql
   with.sql
+  set.sql
 )
 MODES=(default fold legacy)
 

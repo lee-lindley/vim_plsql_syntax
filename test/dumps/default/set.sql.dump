@@ -1,0 +1,390 @@
+# PL/SQL syntax dump
+# input: set.sql
+# mode: default
+# groups are syntax item names from synID(); colorschemes are not used
+   1| --{plsqlCommentL} Non-SQL*Plus{plsqlCommentL} uses{plsqlCommentL} of{plsqlCommentL} SET{plsqlCommentL} in{plsqlCommentL} Oracle{plsqlCommentL} (PL)SQL{plsqlCommentL}
+   2| UPDATE{plsqlReserved} my_table{plsqlIdentifier} p{plsqlIdentifier}
+   3| SET{plsqlReserved} VALUE{plsqlFunction} ({plsqlSymbol} p{plsqlIdentifier} ){plsqlSymbol} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlReserved} VALUE{plsqlFunction} ({plsqlSymbol} q{plsqlIdentifier} ){plsqlSymbol}
+   4| FROM{plsqlReserved} other_table{plsqlIdentifier} q{plsqlIdentifier}
+   5| WHERE{plsqlReserved} p{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ){plsqlSymbol}
+   6| WHERE{plsqlReserved} p{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+   7| ;{plsqlSymbol}
+   8| SET{plsqlReserved} TRANSACTION{plsqlKeyword} READ{plsqlKeyword} ONLY{plsqlKeyword} ;{plsqlSymbol}
+   9| SET{plsqlReserved} CONSTRAINT{plsqlKeyword} ALL{plsqlReserved} IMMEDIATE{plsqlKeyword} ;{plsqlSymbol}
+  10| SET{plsqlReserved} CONSTRAINTS{plsqlKeyword} ALL{plsqlReserved} DEFERRED{plsqlKeyword} ;{plsqlSymbol}
+  11| SET{plsqlReserved} ROLE{plsqlKeyword} role_name{plsqlIdentifier} ;{plsqlSymbol}
+  12| GRANT{plsqlReserved}
+  13| SET{plsqlReserved} CONTAINER{plsqlKeyword} TO{plsqlStorage} test_user{plsqlIdentifier}
+  14| ;{plsqlSymbol}
+  15| ALTER{plsqlReserved} TABLE{plsqlReserved} my_table{plsqlIdentifier}
+  16| SET{plsqlReserved} UNUSED{plsqlKeyword} COLUMN{plsqlKeyword} abc{plsqlIdentifier}
+  17| ;{plsqlSymbol}
+  18| ALTER{plsqlReserved} TABLE{plsqlReserved} my_table{plsqlIdentifier}
+  19| SET{plsqlReserved} PARTITIONING{plsqlKeyword} AUTOMATIC{plsqlKeyword}
+  20| ;{plsqlSymbol}
+  21| ALTER{plsqlReserved} TABLE{plsqlReserved} my_table{plsqlIdentifier}
+  22| SET{plsqlReserved} STORE{plsqlKeyword} IN{plsqlOperator} ({plsqlSymbol} ts1{plsqlIdentifier} ,{plsqlSymbol} ts2{plsqlIdentifier} ){plsqlSymbol}
+  23| ;{plsqlSymbol}
+  24| ALTER{plsqlReserved} TABLE{plsqlReserved} my_table{plsqlIdentifier}
+  25| SET{plsqlReserved} INTERVAL{plsqlStorage} ({plsqlSymbol} NUMTOYMINTERVAL{plsqlFunction} ({plsqlSymbol} 1{plsqlIntLiteral} ,{plsqlSymbol} '{plsqlOperator} MONTH{plsqlStringLiteral} '{plsqlOperator} )){plsqlSymbol}
+  26| ;{plsqlSymbol}
+  27| ALTER{plsqlReserved} TABLE{plsqlReserved} my_table{plsqlIdentifier}
+  28| SET{plsqlReserved} SUBPARTITION{plsqlKeyword} TEMPLATE{plsqlKeyword} ({plsqlSymbol} SUBPARTITION{plsqlKeyword} sp1{plsqlIdentifier} ){plsqlSymbol}
+  29| ;{plsqlSymbol}
+  30| ALTER{plsqlReserved} SESSION{plsqlKeyword}
+  31| SET{plsqlReserved} EVENTS{plsqlKeyword} '{plsqlOperator} 10046{plsqlStringLiteral} trace{plsqlStringLiteral} name{plsqlStringLiteral} context{plsqlStringLiteral} forever,{plsqlStringLiteral} level{plsqlStringLiteral} 12{plsqlStringLiteral} '{plsqlOperator}
+  32| ;{plsqlSymbol}
+  33| ALTER{plsqlReserved} SESSION{plsqlKeyword}
+  34| SET{plsqlReserved} NLS_DATE_FORMAT{plsqlKeyword} ={plsqlOperator} '{plsqlOperator} YYYY-MM-DD{plsqlStringLiteral} HH24:MI:SS{plsqlStringLiteral} '{plsqlOperator}
+  35| ;{plsqlSymbol}
+  36| ALTER{plsqlReserved} SYSTEM{plsqlKeyword}
+  37| SET{plsqlReserved} EVENTS{plsqlKeyword} '{plsqlOperator} 10949{plsqlStringLiteral} trace{plsqlStringLiteral} name{plsqlStringLiteral} context{plsqlStringLiteral} forever,{plsqlStringLiteral} level{plsqlStringLiteral} 1{plsqlStringLiteral} '{plsqlOperator}
+  38| ;{plsqlSymbol}
+  39| ALTER{plsqlReserved} SYSTEM{plsqlKeyword}
+  40| SET{plsqlReserved} ENCRYPTION{plsqlKeyword} WALLET{plsqlKeyword} OPEN{plsqlKeyword} IDENTIFIED{plsqlReserved} BY{plsqlReserved} "{plsqlOperator} password{plsqlQuotedIdentifier} "{plsqlOperator}
+  41| ;{plsqlSymbol}
+  42| ALTER{plsqlReserved} SYSTEM{plsqlKeyword}
+  43| SET{plsqlReserved} ENCRYPTION{plsqlKeyword} WALLET{plsqlKeyword} CLOSE{plsqlKeyword} IDENTIFIED{plsqlReserved} BY{plsqlReserved} "{plsqlOperator} password{plsqlQuotedIdentifier} "{plsqlOperator}
+  44| ;{plsqlSymbol}
+  45| ALTER{plsqlReserved} SYSTEM{plsqlKeyword}
+  46| SET{plsqlReserved} ENCRYPTION{plsqlKeyword} KEY{plsqlKeyword} IDENTIFIED{plsqlReserved} BY{plsqlReserved} "{plsqlOperator} password{plsqlQuotedIdentifier} "{plsqlOperator}
+  47| ;{plsqlSymbol}
+  48| ALTER{plsqlReserved} DATABASE{plsqlKeyword}
+  49| SET{plsqlReserved} DEFAULT{plsqlReserved} BIGFILE{plsqlKeyword} TABLESPACE{plsqlKeyword}
+  50| ;{plsqlSymbol}
+  51| ALTER{plsqlReserved} DATABASE{plsqlKeyword}
+  52| SET{plsqlReserved} DEFAULT{plsqlReserved} SMALLFILE{plsqlKeyword} TABLESPACE{plsqlKeyword}
+  53| ;{plsqlSymbol}
+  54| ALTER{plsqlReserved} DATABASE{plsqlKeyword}
+  55| SET{plsqlReserved} STANDBY{plsqlKeyword} NOLOGGING{plsqlKeyword} FOR{plsqlRepeat} LOAD{plsqlKeyword} PERFORMANCE{plsqlKeyword}
+  56| ;{plsqlSymbol}
+  57| ALTER{plsqlReserved} DATABASE{plsqlKeyword}
+  58| SET{plsqlReserved} STANDBY{plsqlKeyword} NOLOGGING{plsqlKeyword} FOR{plsqlRepeat} DATA{plsqlKeyword} AVAILABILITY{plsqlKeyword}
+  59| ;{plsqlSymbol}
+  60| ALTER{plsqlReserved} DATABASE{plsqlKeyword}
+  61| SET{plsqlReserved} TIME_ZONE{plsqlKeyword} ={plsqlOperator} '{plsqlOperator} +02:00{plsqlStringLiteral} '{plsqlOperator}
+  62| ;{plsqlSymbol}
+  63| ALTER{plsqlReserved} PLUGGABLE{plsqlKeyword} DATABASE{plsqlKeyword} app_root{plsqlIdentifier}
+  64| SET{plsqlReserved} PATCH{plsqlKeyword} 1{plsqlIntLiteral}
+  65| ;{plsqlSymbol}
+  66| ALTER{plsqlReserved} PLUGGABLE{plsqlKeyword} DATABASE{plsqlKeyword} app_root{plsqlIdentifier}
+  67| SET{plsqlReserved} VERSION{plsqlKeyword} '{plsqlOperator} 1.0{plsqlStringLiteral} '{plsqlOperator}
+  68| ;{plsqlSymbol}
+  69| ALTER{plsqlReserved} PLUGGABLE{plsqlKeyword} DATABASE{plsqlKeyword} app_root{plsqlIdentifier}
+  70| SET{plsqlReserved} COMPATIBILITY{plsqlKeyword} VERSION{plsqlKeyword} '{plsqlOperator} 1.0{plsqlStringLiteral} '{plsqlOperator}
+  71| ;{plsqlSymbol}
+  72| ALTER{plsqlReserved} PLUGGABLE{plsqlKeyword} DATABASE{plsqlKeyword} app_root{plsqlIdentifier}
+  73| SET{plsqlReserved} CONTAINER_MAP{plsqlKeyword} ={plsqlOperator} '{plsqlOperator} app_map{plsqlStringLiteral} '{plsqlOperator}
+  74| ;{plsqlSymbol}
+  75| ALTER{plsqlReserved} PLUGGABLE{plsqlKeyword} DATABASE{plsqlKeyword} app_root{plsqlIdentifier}
+  76| SET{plsqlReserved} STANDBY{plsqlKeyword} NOLOGGING{plsqlKeyword} FOR{plsqlRepeat} DATA{plsqlKeyword} AVAILABILITY{plsqlKeyword}
+  77| ;{plsqlSymbol}
+  78| ALTER{plsqlReserved} FLASHBACK{plsqlKeyword} ARCHIVE{plsqlKeyword} fba1{plsqlIdentifier}
+  79| SET{plsqlReserved} DEFAULT{plsqlReserved}
+  80| ;{plsqlSymbol}
+  81| ALTER{plsqlReserved} USER{plsqlFunction} test_user{plsqlIdentifier}
+  82| SET{plsqlReserved} CONTAINER_DATA{plsqlKeyword} ={plsqlOperator} ALL{plsqlReserved}
+  83| ;{plsqlSymbol}
+  84| ALTER{plsqlReserved} DISKGROUP{plsqlKeyword} data{plsqlKeyword}
+  85| SET{plsqlReserved} ATTRIBUTE{plsqlKeyword} '{plsqlOperator} compatible.asm{plsqlStringLiteral} '{plsqlOperator} ={plsqlOperator} '{plsqlOperator} 19.0{plsqlStringLiteral} '{plsqlOperator}
+  86| ;{plsqlSymbol}
+  87| ANALYZE{plsqlKeyword} TABLE{plsqlReserved} my_table{plsqlIdentifier}
+  88| SET{plsqlReserved} DANGLING{plsqlKeyword} TO{plsqlStorage} NULL{plsqlBooleanLiteral}
+  89| ;{plsqlSymbol}
+  90| SELECT{plsqlReserved} abc{plsqlIdentifier}
+  91| FROM{plsqlReserved} my_table{plsqlIdentifier}
+  92| START{plsqlReserved} WITH{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+  93| CONNECT{plsqlReserved} BY{plsqlReserved} PRIOR{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} def{plsqlIdentifier}
+  94| SEARCH{plsqlKeyword} DEPTH{plsqlFunction} FIRST{plsqlKeyword} BY{plsqlReserved} abc{plsqlIdentifier}
+  95| SET{plsqlReserved} order1{plsqlIdentifier}
+  96| CYCLE{plsqlKeyword} abc{plsqlIdentifier}
+  97| SET{plsqlReserved} is_cycle{plsqlIdentifier} TO{plsqlStorage} '{plsqlOperator} Y{plsqlStringLiteral} '{plsqlOperator} DEFAULT{plsqlReserved} '{plsqlOperator} N{plsqlStringLiteral} '{plsqlOperator}
+  98| ;{plsqlSymbol}
+  99| CREATE{plsqlReserved} TABLESPACE{plsqlKeyword}
+ 100| SET{plsqlReserved} my_ts_set{plsqlIdentifier}
+ 101| ;{plsqlSymbol}
+ 102| ALTER{plsqlReserved} TABLESPACE{plsqlKeyword}
+ 103| SET{plsqlReserved} my_ts_set{plsqlIdentifier} FORCE{plsqlKeyword} LOGGING{plsqlKeyword}
+ 104| ;{plsqlSymbol}
+ 105| DROP{plsqlReserved} TABLESPACE{plsqlKeyword}
+ 106| SET{plsqlReserved} my_ts_set{plsqlIdentifier}
+ 107| ;{plsqlSymbol}
+ 108| 
+ 109| --{plsqlCommentL} SQL*Plus{plsqlCommentL} SET{plsqlCommentL} commands{plsqlCommentL} without{plsqlCommentL} leading{plsqlCommentL} whitespace.{plsqlCommentL}
+ 110| SET{plsqlSqlPlusCommand} SERVEROUTPUT{plsqlSqlPlusCommand} ON{plsqlSqlPlusCommand} SIZE{plsqlSqlPlusCommand} UNLIMITED{plsqlSqlPlusCommand}
+ 111| SET{plsqlSqlPlusCommand} LINESIZE{plsqlSqlPlusCommand} 200{plsqlSqlPlusCommand}
+ 112| SET{plsqlSqlPlusCommand} DEFINE{plsqlSqlPlusCommand} OFF{plsqlSqlPlusCommand}
+ 113| SET{plsqlSqlPlusCommand} COLSEP{plsqlSqlPlusCommand} ','{plsqlSqlPlusCommand}
+ 114| SET{plsqlSqlPlusCommand} SQLPROMPT{plsqlSqlPlusCommand} '_user>{plsqlSqlPlusCommand} '{plsqlSqlPlusCommand}
+ 115| SET{plsqlSqlPlusCommand} MARKUP{plsqlSqlPlusCommand} HTML{plsqlSqlPlusCommand} ON{plsqlSqlPlusCommand} TABLE{plsqlSqlPlusCommand} "border=1"{plsqlSqlPlusCommand}
+ 116| set{plsqlSqlPlusCommand} timing{plsqlSqlPlusCommand} on{plsqlSqlPlusCommand}
+ 117| --{plsqlCommentL} same{plsqlCommentL} as{plsqlCommentL} above{plsqlCommentL} with{plsqlCommentL} leading{plsqlCommentL} whitespace{plsqlCommentL}
+ 118| SET{plsqlSqlPlusCommand} SERVEROUTPUT{plsqlSqlPlusCommand} ON{plsqlSqlPlusCommand} SIZE{plsqlSqlPlusCommand} UNLIMITED{plsqlSqlPlusCommand}
+ 119| SET{plsqlSqlPlusCommand} LINESIZE{plsqlSqlPlusCommand} 200{plsqlSqlPlusCommand}
+ 120| SET{plsqlSqlPlusCommand} DEFINE{plsqlSqlPlusCommand} OFF{plsqlSqlPlusCommand}
+ 121| SET{plsqlSqlPlusCommand} COLSEP{plsqlSqlPlusCommand} ','{plsqlSqlPlusCommand}
+ 122| SET{plsqlSqlPlusCommand} SQLPROMPT{plsqlSqlPlusCommand} '_user>{plsqlSqlPlusCommand} '{plsqlSqlPlusCommand}
+ 123| SET{plsqlSqlPlusCommand} MARKUP{plsqlSqlPlusCommand} HTML{plsqlSqlPlusCommand} ON{plsqlSqlPlusCommand} TABLE{plsqlSqlPlusCommand} "border=1"{plsqlSqlPlusCommand}
+ 124| set{plsqlSqlPlusCommand} timing{plsqlSqlPlusCommand} on{plsqlSqlPlusCommand}
+ 125| 
+ 126| --{plsqlCommentL} non-SQL*Plus{plsqlCommentL} SET{plsqlCommentL} statements{plsqlCommentL} without{plsqlCommentL} trailing{plsqlCommentL} whitespace{plsqlCommentL}
+ 127| SET{plsqlReserved} TRANSACTION{plsqlKeyword} READ{plsqlKeyword} ONLY{plsqlKeyword} ;{plsqlSymbol}
+ 128| SET{plsqlReserved} CONSTRAINTS{plsqlKeyword} ALL{plsqlReserved} IMMEDIATE{plsqlKeyword} ;{plsqlSymbol}
+ 129| SET{plsqlReserved} ROLE{plsqlKeyword} role_name{plsqlIdentifier} ;{plsqlSymbol}
+ 130| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 131| SET{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} xyz{plsqlIdentifier}
+ 132| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 133| ;{plsqlSymbol}
+ 134| --{plsqlCommentL} same{plsqlCommentL} as{plsqlCommentL} above{plsqlCommentL} with{plsqlCommentL} trailing{plsqlCommentL} whitespace{plsqlCommentL}
+ 135| SET{plsqlReserved} TRANSACTION{plsqlKeyword} READ{plsqlKeyword} ONLY{plsqlKeyword} ;{plsqlSymbol}
+ 136| SET{plsqlReserved} CONSTRAINTS{plsqlKeyword} ALL{plsqlReserved} IMMEDIATE{plsqlKeyword} ;{plsqlSymbol}
+ 137| SET{plsqlReserved} ROLE{plsqlKeyword} role_name{plsqlIdentifier} ;{plsqlSymbol}
+ 138| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 139| SET{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} xyz{plsqlIdentifier}
+ 140| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 141| ;{plsqlSymbol}
+ 142| 
+ 143| --{plsqlCommentL} Multi-line{plsqlCommentL} UPDATE{plsqlCommentL} /{plsqlCommentL} MERGE{plsqlCommentL} with{plsqlCommentL} a{plsqlCommentL} column-0{plsqlCommentL} SET{plsqlCommentL} clause.{plsqlCommentL}
+ 144| UPDATE{plsqlReserved} my_table{plsqlIdentifier} t{plsqlIdentifier}
+ 145| SET{plsqlReserved} t{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} xyz{plsqlIdentifier}
+ 146| WHERE{plsqlReserved} t{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 147| ;{plsqlSymbol}
+ 148| 
+ 149| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 150| SET{plsqlReserved} ({plsqlSymbol} abc{plsqlIdentifier} ,{plsqlSymbol} def{plsqlIdentifier} ){plsqlSymbol} ={plsqlOperator} ({plsqlSymbol} SELECT{plsqlReserved} 1{plsqlIntLiteral} ,{plsqlSymbol} 2{plsqlIntLiteral} FROM{plsqlReserved} dual{plsqlIdentifier} ){plsqlSymbol}
+ 151| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 152| ;{plsqlSymbol}
+ 153| 
+ 154| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 155| SET{plsqlReserved} ROW{plsqlKeyword} ={plsqlOperator} l_rec{plsqlIdentifier}
+ 156| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 157| ;{plsqlSymbol}
+ 158| 
+ 159| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 160| SET{plsqlReserved}
+ 161| abc{plsqlIdentifier} ={plsqlOperator} xyz{plsqlIdentifier}
+ 162| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 163| ;{plsqlSymbol}
+ 164| 
+ 165| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 166| SET{plsqlReserved} abc{plsqlIdentifier}
+ 167| ={plsqlOperator} xyz{plsqlIdentifier}
+ 168| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 169| ;{plsqlSymbol}
+ 170| 
+ 171| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 172| SET{plsqlReserved} "{plsqlOperator} My{plsqlQuotedIdentifier} Col{plsqlQuotedIdentifier} "{plsqlOperator} ={plsqlOperator} xyz{plsqlIdentifier}
+ 173| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 174| ;{plsqlSymbol}
+ 175| 
+ 176| UPDATE{plsqlReserved} ({plsqlSymbol} SELECT{plsqlReserved} abc{plsqlIdentifier} ,{plsqlSymbol} def{plsqlIdentifier} FROM{plsqlReserved} my_table{plsqlIdentifier} WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral} ){plsqlSymbol}
+ 177| SET{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} xyz{plsqlIdentifier}
+ 178| ;{plsqlSymbol}
+ 179| 
+ 180| MERGE{plsqlKeyword} INTO{plsqlReserved} my_table{plsqlIdentifier} t{plsqlIdentifier}
+ 181| USING{plsqlKeyword} ({plsqlSymbol}
+ 182| SELECT{plsqlReserved} 1{plsqlIntLiteral} AS{plsqlISAS} abc{plsqlIdentifier} ,{plsqlSymbol} 2{plsqlIntLiteral} AS{plsqlISAS} def{plsqlIdentifier} FROM{plsqlReserved} dual{plsqlIdentifier}
+ 183| ){plsqlSymbol} q{plsqlIdentifier}
+ 184| ON{plsqlReserved} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ){plsqlSymbol}
+ 185| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved}
+ 186| SET{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier}
+ 187| ,{plsqlSymbol} def{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} def{plsqlIdentifier}
+ 188| ;{plsqlSymbol}
+ 189| 
+ 190| MERGE{plsqlKeyword} INTO{plsqlReserved} my_table{plsqlIdentifier} t{plsqlIdentifier}
+ 191| USING{plsqlKeyword} ({plsqlSymbol}
+ 192| SELECT{plsqlReserved} 1{plsqlIntLiteral} AS{plsqlISAS} abc{plsqlIdentifier} FROM{plsqlReserved} dual{plsqlIdentifier}
+ 193| ){plsqlSymbol} q{plsqlIdentifier}
+ 194| ON{plsqlReserved} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ){plsqlSymbol}
+ 195| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved}
+ 196| SET{plsqlReserved} t{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier}
+ 197| ;{plsqlSymbol}
+ 198| 
+ 199| MERGE{plsqlKeyword} INTO{plsqlReserved} my_table{plsqlIdentifier} t{plsqlIdentifier}
+ 200| USING{plsqlKeyword} ({plsqlSymbol}
+ 201| SELECT{plsqlReserved} 1{plsqlIntLiteral} AS{plsqlISAS} abc{plsqlIdentifier} ,{plsqlSymbol} 2{plsqlIntLiteral} AS{plsqlISAS} def{plsqlIdentifier} FROM{plsqlReserved} dual{plsqlIdentifier}
+ 202| ){plsqlSymbol} q{plsqlIdentifier}
+ 203| ON{plsqlReserved} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ){plsqlSymbol}
+ 204| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved}
+ 205| SET{plsqlReserved} ({plsqlSymbol} abc{plsqlIdentifier} ,{plsqlSymbol} def{plsqlIdentifier} ){plsqlSymbol} ={plsqlOperator} ({plsqlSymbol} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ,{plsqlSymbol} q{plsqlIdentifier} .{plsqlSymbol} def{plsqlIdentifier} ){plsqlSymbol}
+ 206| ;{plsqlSymbol}
+ 207| 
+ 208| MERGE{plsqlKeyword} INTO{plsqlReserved} my_table{plsqlIdentifier} t{plsqlIdentifier}
+ 209| USING{plsqlKeyword} ({plsqlSymbol}
+ 210| SELECT{plsqlReserved} 1{plsqlIntLiteral} AS{plsqlISAS} abc{plsqlIdentifier} FROM{plsqlReserved} dual{plsqlIdentifier}
+ 211| ){plsqlSymbol} q{plsqlIdentifier}
+ 212| ON{plsqlReserved} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ){plsqlSymbol}
+ 213| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved}
+ 214| SET{plsqlReserved} ROW{plsqlKeyword} ={plsqlOperator} l_rec{plsqlIdentifier}
+ 215| ;{plsqlSymbol}
+ 216| 
+ 217| MERGE{plsqlKeyword} INTO{plsqlReserved} my_table{plsqlIdentifier} t{plsqlIdentifier}
+ 218| USING{plsqlKeyword} ({plsqlSymbol}
+ 219| SELECT{plsqlReserved} 1{plsqlIntLiteral} AS{plsqlISAS} abc{plsqlIdentifier} FROM{plsqlReserved} dual{plsqlIdentifier}
+ 220| ){plsqlSymbol} q{plsqlIdentifier}
+ 221| ON{plsqlReserved} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ){plsqlSymbol}
+ 222| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved}
+ 223| SET{plsqlReserved}
+ 224| abc{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier}
+ 225| ;{plsqlSymbol}
+ 226| 
+ 227| MERGE{plsqlKeyword} INTO{plsqlReserved} my_table{plsqlIdentifier} t{plsqlIdentifier}
+ 228| USING{plsqlKeyword} ({plsqlSymbol}
+ 229| SELECT{plsqlReserved} 1{plsqlIntLiteral} AS{plsqlISAS} abc{plsqlIdentifier} FROM{plsqlReserved} dual{plsqlIdentifier}
+ 230| ){plsqlSymbol} q{plsqlIdentifier}
+ 231| ON{plsqlReserved} ({plsqlSymbol} t{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier} ){plsqlSymbol}
+ 232| WHEN{plsqlReserved} MATCHED{plsqlReserved} THEN{plsqlReserved} UPDATE{plsqlReserved}
+ 233| SET{plsqlReserved} abc{plsqlIdentifier}
+ 234| ={plsqlOperator} q{plsqlIdentifier} .{plsqlSymbol} abc{plsqlIdentifier}
+ 235| ;{plsqlSymbol}
+ 236| 
+ 237| --{plsqlCommentL} Documented{plsqlCommentL} SQL*Plus{plsqlCommentL} SET{plsqlCommentL} abbreviations,{plsqlCommentL} indented{plsqlCommentL} and{plsqlCommentL} lowercase{plsqlCommentL} forms.{plsqlCommentL}
+ 238| SET{plsqlSqlPlusCommand} pages{plsqlSqlPlusCommand} 0{plsqlSqlPlusCommand}
+ 239| SET{plsqlSqlPlusCommand} pagesize{plsqlSqlPlusCommand} 0{plsqlSqlPlusCommand}
+ 240| SET{plsqlSqlPlusCommand} serverout{plsqlSqlPlusCommand} on{plsqlSqlPlusCommand}
+ 241| SET{plsqlSqlPlusCommand} SERVEROUTPUT{plsqlSqlPlusCommand} ON{plsqlSqlPlusCommand}
+ 242| set{plsqlSqlPlusCommand} timing{plsqlSqlPlusCommand} on{plsqlSqlPlusCommand}
+ 243| 
+ 244| --{plsqlCommentL} Bare{plsqlCommentL} SET{plsqlCommentL} with{plsqlCommentL} trailing{plsqlCommentL} whitespace{plsqlCommentL} is{plsqlCommentL} SQL{plsqlCommentL} (UPDATE/MERGE),{plsqlCommentL} not{plsqlCommentL} SQL*Plus.{plsqlCommentL}
+ 245| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 246| SET{plsqlReserved}
+ 247| abc{plsqlIdentifier} ={plsqlOperator} xyz{plsqlIdentifier}
+ 248| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 249| ;{plsqlSymbol}
+ 250| 
+ 251| --{plsqlCommentL} A{plsqlCommentL} column{plsqlCommentL} named{plsqlCommentL} like{plsqlCommentL} a{plsqlCommentL} SQL*Plus{plsqlCommentL} setting{plsqlCommentL} is{plsqlCommentL} SQL{plsqlCommentL} when{plsqlCommentL} assigned{plsqlCommentL} a{plsqlCommentL} value.{plsqlCommentL}
+ 252| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 253| SET{plsqlReserved} time{plsqlStorage} ={plsqlOperator} SYSDATE{plsqlFunction}
+ 254| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 255| ;{plsqlSymbol}
+ 256| 
+ 257| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 258| SET{plsqlReserved} time{plsqlStorage}
+ 259| ={plsqlOperator} SYSDATE{plsqlFunction}
+ 260| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 261| ;{plsqlSymbol}
+ 262| 
+ 263| --{plsqlCommentL} Known{plsqlCommentL} remaining{plsqlCommentL} misses,{plsqlCommentL} recorded{plsqlCommentL} as{plsqlCommentL} expected{plsqlCommentL} exceptions{plsqlCommentL} rather{plsqlCommentL} than{plsqlCommentL} as{plsqlCommentL}
+ 264| --{plsqlCommentL} intended{plsqlCommentL} SQL*Plus{plsqlCommentL} highlighting:{plsqlCommentL}
+ 265| --{plsqlCommentL} SET{plsqlCommentL} NULL{plsqlCommentL} ={plsqlCommentL}
+ 266| --{plsqlCommentL} SET{plsqlCommentL} COLSEP{plsqlCommentL} ={plsqlCommentL}
+ 267| --{plsqlCommentL} SET{plsqlCommentL} &var{plsqlSqlPlusDefine} ON{plsqlCommentL}
+ 268| --{plsqlCommentL} unknown{plsqlCommentL} settings{plsqlCommentL} such{plsqlCommentL} as{plsqlCommentL} SET{plsqlCommentL} NOTASETTING{plsqlCommentL} ON{plsqlCommentL}
+ 269| SET{plsqlReserved} NULL{plsqlBooleanLiteral} ={plsqlOperator}
+ 270| SET{plsqlReserved} COLSEP{plsqlIdentifier} ={plsqlOperator}
+ 271| SET{plsqlReserved} &var{plsqlSqlPlusDefine} ON{plsqlReserved}
+ 272| SET{plsqlReserved} NOTASETTING{plsqlIdentifier} ON{plsqlReserved}
+ 273| 
+ 274| --{plsqlCommentL} SQL*Plus-looking{plsqlCommentL} text{plsqlCommentL} inside{plsqlCommentL} quoted{plsqlCommentL} strings{plsqlCommentL} must{plsqlCommentL} stay{plsqlCommentL} string{plsqlCommentL} literals,{plsqlCommentL}
+ 275| --{plsqlCommentL} including{plsqlCommentL} continuation{plsqlCommentL} lines{plsqlCommentL} that{plsqlCommentL} themselves{plsqlCommentL} start{plsqlCommentL} with{plsqlCommentL} SET/PROMPT/@/REM.{plsqlCommentL}
+ 276| SELECT{plsqlReserved} '{plsqlOperator} SET{plsqlStringLiteral} serveroutput{plsqlStringLiteral} on{plsqlStringLiteral} '{plsqlOperator} AS{plsqlISAS} s_set{plsqlIdentifier} ,{plsqlSymbol}
+ 277| '{plsqlOperator} PROMPT{plsqlStringLiteral} hello{plsqlStringLiteral} '{plsqlOperator} AS{plsqlISAS} s_prompt{plsqlIdentifier} ,{plsqlSymbol}
+ 278| '{plsqlOperator} @script.sql{plsqlStringLiteral} '{plsqlOperator} AS{plsqlISAS} s_at{plsqlIdentifier} ,{plsqlSymbol}
+ 279| '{plsqlOperator} DEFINE{plsqlStringLiteral} x{plsqlStringLiteral} ={plsqlStringLiteral} 1{plsqlStringLiteral} '{plsqlOperator} AS{plsqlISAS} s_define{plsqlIdentifier} ,{plsqlSymbol}
+ 280| '{plsqlOperator} REM{plsqlStringLiteral} note{plsqlStringLiteral} '{plsqlOperator} AS{plsqlISAS} s_rem{plsqlIdentifier} ,{plsqlSymbol}
+ 281| '{plsqlOperator} WHENEVER{plsqlStringLiteral} SQLERROR{plsqlStringLiteral} EXIT{plsqlStringLiteral} '{plsqlOperator} AS{plsqlISAS} s_whenever{plsqlIdentifier} ,{plsqlSymbol}
+ 282| '{plsqlOperator} SET{plsqlStringLiteral} pagesize{plsqlStringLiteral} 0{plsqlStringLiteral} '{plsqlOperator} AS{plsqlISAS} s_pages{plsqlIdentifier}
+ 283| FROM{plsqlReserved} dual{plsqlIdentifier}
+ 284| ;{plsqlSymbol}
+ 285| 
+ 286| SELECT{plsqlReserved} q'[{plsqlOperator} SET{plsqlStringLiteral} serveroutput{plsqlStringLiteral} on{plsqlStringLiteral} ]'{plsqlOperator} AS{plsqlISAS} q_set{plsqlIdentifier} ,{plsqlSymbol}
+ 287| q'\{{plsqlOperator} PROMPT{plsqlStringLiteral} hello{plsqlStringLiteral} \}'{plsqlOperator} AS{plsqlISAS} q_prompt{plsqlIdentifier} ,{plsqlSymbol}
+ 288| q'[{plsqlOperator} @script.sql{plsqlStringLiteral} ]'{plsqlOperator} AS{plsqlISAS} q_at{plsqlIdentifier} ,{plsqlSymbol}
+ 289| q'\{{plsqlOperator} DEFINE{plsqlStringLiteral} x{plsqlStringLiteral} ={plsqlStringLiteral} 1{plsqlStringLiteral} \}'{plsqlOperator} AS{plsqlISAS} q_define{plsqlIdentifier} ,{plsqlSymbol}
+ 290| q'[{plsqlOperator} REM{plsqlStringLiteral} note{plsqlStringLiteral} ]'{plsqlOperator} AS{plsqlISAS} q_rem{plsqlIdentifier} ,{plsqlSymbol}
+ 291| q'\{{plsqlOperator} WHENEVER{plsqlStringLiteral} SQLERROR{plsqlStringLiteral} EXIT{plsqlStringLiteral} \}'{plsqlOperator} AS{plsqlISAS} q_whenever{plsqlIdentifier} ,{plsqlSymbol}
+ 292| q'[{plsqlOperator} SET{plsqlStringLiteral} pagesize{plsqlStringLiteral} 0{plsqlStringLiteral} ]'{plsqlOperator} AS{plsqlISAS} q_pages{plsqlIdentifier}
+ 293| FROM{plsqlReserved} dual{plsqlIdentifier}
+ 294| ;{plsqlSymbol}
+ 295| 
+ 296| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 297| SET{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} '{plsqlOperator} upd_prefix{plsqlStringLiteral}
+ 298| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 299| PROMPT{plsqlStringLiteral} upd_prompt{plsqlStringLiteral}
+ 300| @upd_script.sql{plsqlStringLiteral}
+ 301| DEFINE{plsqlStringLiteral} x{plsqlStringLiteral} ={plsqlStringLiteral} 1{plsqlStringLiteral}
+ 302| REM{plsqlStringLiteral} upd_note{plsqlStringLiteral}
+ 303| WHENEVER{plsqlStringLiteral} SQLERROR{plsqlStringLiteral} EXIT{plsqlStringLiteral}
+ 304| SET{plsqlStringLiteral} pagesize{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 305| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 306| upd_suffix{plsqlStringLiteral} '{plsqlOperator}
+ 307| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 308| ;{plsqlSymbol}
+ 309| 
+ 310| UPDATE{plsqlReserved} my_table{plsqlIdentifier}
+ 311| SET{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} q'[{plsqlOperator} upd_q_prefix{plsqlStringLiteral}
+ 312| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 313| PROMPT{plsqlStringLiteral} upd_q_prompt{plsqlStringLiteral}
+ 314| @upd_q_script.sql{plsqlStringLiteral}
+ 315| SET{plsqlStringLiteral} pagesize{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 316| upd_q_suffix{plsqlStringLiteral} ]'{plsqlOperator}
+ 317| WHERE{plsqlReserved} abc{plsqlIdentifier} ={plsqlOperator} 1{plsqlIntLiteral}
+ 318| ;{plsqlSymbol}
+ 319| 
+ 320| INSERT{plsqlReserved} INTO{plsqlReserved} my_table{plsqlIdentifier} ({plsqlSymbol} abc{plsqlIdentifier} ){plsqlSymbol} VALUES{plsqlReserved} ({plsqlSymbol} '{plsqlOperator} ins_prefix{plsqlStringLiteral}
+ 321| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 322| PROMPT{plsqlStringLiteral} ins_prompt{plsqlStringLiteral}
+ 323| @ins_script.sql{plsqlStringLiteral}
+ 324| DEFINE{plsqlStringLiteral} x{plsqlStringLiteral} ={plsqlStringLiteral} 1{plsqlStringLiteral}
+ 325| REM{plsqlStringLiteral} ins_note{plsqlStringLiteral}
+ 326| ins_suffix{plsqlStringLiteral} '{plsqlOperator} ){plsqlSymbol}
+ 327| ;{plsqlSymbol}
+ 328| 
+ 329| INSERT{plsqlReserved} INTO{plsqlReserved} my_table{plsqlIdentifier} ({plsqlSymbol} abc{plsqlIdentifier} ){plsqlSymbol} VALUES{plsqlReserved} ({plsqlSymbol} q'\{{plsqlOperator} ins_q_prefix{plsqlStringLiteral}
+ 330| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 331| PROMPT{plsqlStringLiteral} ins_q_prompt{plsqlStringLiteral}
+ 332| @ins_q_script.sql{plsqlStringLiteral}
+ 333| PROMPT{plsqlStringLiteral} ins_q_indented{plsqlStringLiteral}
+ 334| ins_q_suffix{plsqlStringLiteral} \}'{plsqlOperator} ){plsqlSymbol}
+ 335| ;{plsqlSymbol}
+ 336| 
+ 337| SELECT{plsqlReserved} '{plsqlOperator} sel_prefix{plsqlStringLiteral}
+ 338| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 339| PROMPT{plsqlStringLiteral} sel_prompt{plsqlStringLiteral}
+ 340| @sel_script.sql{plsqlStringLiteral}
+ 341| DEFINE{plsqlStringLiteral} x{plsqlStringLiteral} ={plsqlStringLiteral} 1{plsqlStringLiteral}
+ 342| REM{plsqlStringLiteral} sel_note{plsqlStringLiteral}
+ 343| WHENEVER{plsqlStringLiteral} SQLERROR{plsqlStringLiteral} EXIT{plsqlStringLiteral}
+ 344| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 345| sel_suffix{plsqlStringLiteral} '{plsqlOperator} AS{plsqlISAS} s_multi{plsqlIdentifier}
+ 346| FROM{plsqlReserved} dual{plsqlIdentifier}
+ 347| ;{plsqlSymbol}
+ 348| 
+ 349| SELECT{plsqlReserved} q'\{{plsqlOperator} sel_q_prefix{plsqlStringLiteral}
+ 350| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 351| PROMPT{plsqlStringLiteral} sel_q_prompt{plsqlStringLiteral}
+ 352| @sel_q_script.sql{plsqlStringLiteral}
+ 353| sel_q_suffix{plsqlStringLiteral} \}'{plsqlOperator} AS{plsqlISAS} q_multi{plsqlIdentifier}
+ 354| FROM{plsqlReserved} dual{plsqlIdentifier}
+ 355| ;{plsqlSymbol}
+ 356| 
+ 357| BEGIN{plsqlBEGIN}
+ 358| dbms_output{plsqlIdentifier} .{plsqlSymbol} put_line{plsqlIdentifier} ({plsqlSymbol} '{plsqlOperator} pls_prefix{plsqlStringLiteral}
+ 359| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 360| PROMPT{plsqlStringLiteral} pls_prompt{plsqlStringLiteral}
+ 361| @pls_script.sql{plsqlStringLiteral}
+ 362| DEFINE{plsqlStringLiteral} x{plsqlStringLiteral} ={plsqlStringLiteral} 1{plsqlStringLiteral}
+ 363| REM{plsqlStringLiteral} pls_note{plsqlStringLiteral}
+ 364| WHENEVER{plsqlStringLiteral} SQLERROR{plsqlStringLiteral} EXIT{plsqlStringLiteral}
+ 365| SET{plsqlStringLiteral} pagesize{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 366| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 367| pls_suffix{plsqlStringLiteral} '{plsqlOperator} );{plsqlSymbol}
+ 368| dbms_output{plsqlIdentifier} .{plsqlSymbol} put_line{plsqlIdentifier} ({plsqlSymbol} q'[{plsqlOperator} pls_q_prefix{plsqlStringLiteral}
+ 369| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 370| PROMPT{plsqlStringLiteral} pls_q_prompt{plsqlStringLiteral}
+ 371| @pls_q_script.sql{plsqlStringLiteral}
+ 372| pls_q_suffix{plsqlStringLiteral} ]'{plsqlOperator} );{plsqlSymbol}
+ 373| EXECUTE{plsqlKeyword} IMMEDIATE{plsqlKeyword} '{plsqlOperator} imm_prefix{plsqlStringLiteral}
+ 374| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 375| PROMPT{plsqlStringLiteral} imm_prompt{plsqlStringLiteral}
+ 376| @imm_script.sql{plsqlStringLiteral}
+ 377| imm_suffix{plsqlStringLiteral} '{plsqlOperator} ;{plsqlSymbol}
+ 378| EXECUTE{plsqlKeyword} IMMEDIATE{plsqlKeyword} q'\{{plsqlOperator} imm_q_prefix{plsqlStringLiteral}
+ 379| SET{plsqlStringLiteral} pages{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 380| PROMPT{plsqlStringLiteral} imm_q_prompt{plsqlStringLiteral}
+ 381| @imm_q_script.sql{plsqlStringLiteral}
+ 382| SET{plsqlStringLiteral} pagesize{plsqlStringLiteral} 0{plsqlStringLiteral}
+ 383| imm_q_suffix{plsqlStringLiteral} \}'{plsqlOperator} ;{plsqlSymbol}
+ 384| END{plsqlEND} ;{plsqlSymbol}
+ 385| /{plsqlOperator}
+ 386| 
