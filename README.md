@@ -237,13 +237,15 @@ bash test/run_tests.sh
 
 ## Contributing
 
-To report a bug, open an issue with a small SQL or PL/SQL sample that shows the highlighting or folding problem.
+Bug reports and fixes are welcome.
 
-To send a fix, run `bash test/run_tests.sh`, add a test case for the bug, run `bash test/run_tests.sh --update`, and review the snapshot diff. Then open a pull request. The `syntax-tests` check must pass.
+To report a bug, open an issue with a small SQL or PL/SQL sample that shows the highlighting or folding problem. If you have an idea for the fix, include it.
 
-Please do not change legacy-mode behavior (`g:plsql_legacy_sql_keywords`) unless that is the bug you are fixing. These files are also submitted to Vim upstream.
+To send a fix, open a pull request. It helps a lot if you also add a test case for the bug: run `bash test/run_tests.sh`, add the case, run `bash test/run_tests.sh --update`, and look over the snapshot diff. See [test/README.md](test/README.md) for the suite layout and how dumps are updated.
 
-See [test/README.md](test/README.md) for the suite layout, dump updates, and how to add a test case.
+If you can't get the `syntax-tests` check to pass, or would rather not write the test, open the pull request anyway (a draft is fine) and say so. We can help finish it.
+
+Please leave legacy mode (`g:plsql_legacy_sql_keywords`) as it is. It is kept for people who want the older highlighting. These files are also submitted to Vim upstream.
 
 ## Credits
 
