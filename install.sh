@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Install syntax/plsql.vim and ftplugin/plsql.vim into a Vim runtime directory.
-# Works on Linux, macOS, and Git Bash on Windows.
+# Install syntax/plsql.vim, ftplugin/plsql.vim, and doc/plsql.txt into a Vim
+# runtime directory. Works on Linux, macOS, and Git Bash on Windows.
 #
 #   bash install.sh
 #   bash install.sh --dest DIR
 #   bash install.sh DIR
 #   bash install.sh --nvim
+#   bash install.sh --no-doc
 #   bash install.sh --dry-run
 #   bash install.sh --help
 
@@ -13,11 +14,12 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Usage: bash install.sh [DIR] [--dest DIR] [--nvim] [--backup-dir DIR] [--dry-run]
+Usage: bash install.sh [DIR] [--dest DIR] [--nvim] [--backup-dir DIR] [--no-doc] [--dry-run]
 
-Copy this repository's syntax/plsql.vim and ftplugin/plsql.vim into a Vim
-runtime directory. Existing copies are backed up first. Backups are never
-deleted.
+Copy this repository's syntax/plsql.vim, ftplugin/plsql.vim, and doc/plsql.txt
+into a Vim runtime directory. Existing copies are backed up first. Backups are
+never deleted. After installing the help file, :helptags is run on the
+destination doc folder.
 
 Default destination:
   Git Bash or MSYS     $HOME/vimfiles
@@ -29,6 +31,7 @@ Options:
   --nvim               Install under $HOME/.config/nvim.
   --backup-dir DIR     Backup root (default: $HOME/.vim_plsql_backup).
                        Files go in DIR/<YYYYMMDD-HHMMSS>/.
+  --no-doc             Do not install doc/plsql.txt or run :helptags.
   --dry-run            Print actions without copying files or creating folders.
   -h, --help           Show this help.
 
@@ -37,6 +40,7 @@ Examples:
   bash install.sh --dest "$HOME/vimfiles"
   bash install.sh --backup-dir /c/temp/grok-bot/vim_plsql_syntax
   bash install.sh --nvim --dry-run
+  bash install.sh --no-doc
 EOF
 }
 
@@ -84,6 +88,7 @@ POSITIONAL_DEST=""
 BACKUP_ROOT=""
 DRY_RUN=0
 USE_NVIM=0
+INSTALL_DOC=1
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -99,6 +104,9 @@ while [[ $# -gt 0 ]]; do
       ;;
     --nvim)
       USE_NVIM=1
+      ;;
+    --no-doc)
+      INSTALL_DOC=0
       ;;
     --dry-run)
       DRY_RUN=1
@@ -176,9 +184,32 @@ BACKUP_ROOT="$(normalize_path "$BACKUP_ROOT")"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC_SYNTAX="$SCRIPT_DIR/syntax/plsql.vim"
 SRC_FTPLUGIN="$SCRIPT_DIR/ftplugin/plsql.vim"
+SRC_DOC="$SCRIPT_DIR/doc/plsql.txt"
 
 [[ -f "$SRC_SYNTAX" ]] || die "missing source file: $SRC_SYNTAX"
 [[ -f "$SRC_FTPLUGIN" ]] || die "missing source file: $SRC_FTPLUGIN"
+if [[ "$INSTALL_DOC" -eq 1 ]]; then
+  [[ -f "$SRC_DOC" ]] || die "missing source file: $SRC_DOC"
+fi
+
+find_helptags_editor() {
+  if command -v vim >/dev/null 2>&1; then
+    printf '%s\n' vim
+  elif command -v nvim >/dev/null 2>&1; then
+    printf '%s\n' nvim
+  else
+    return 1
+  fi
+}
+
+run_helptags() {
+  local docdir="$1"
+  local editor
+  editor="$(find_helptags_editor)" || die "vim or nvim is required to run :helptags"
+  DOC_DIR="$docdir" "$editor" -N -u NONE -n -es \
+    -c 'execute "helptags" fnameescape($DOC_DIR)' \
+    -c qa! || die "helptags failed for $docdir"
+}
 
 STAMP="$(date +%Y%m%d-%H%M%S)"
 BACKUP_DIR="$BACKUP_ROOT/$STAMP"
@@ -192,6 +223,9 @@ FILES=(
   "syntax/plsql.vim|$SRC_SYNTAX|$DEST/syntax/plsql.vim"
   "ftplugin/plsql.vim|$SRC_FTPLUGIN|$DEST/ftplugin/plsql.vim"
 )
+if [[ "$INSTALL_DOC" -eq 1 ]]; then
+  FILES+=("doc/plsql.txt|$SRC_DOC|$DEST/doc/plsql.txt")
+fi
 
 echo "PL/SQL Vim install"
 echo "  source: $SCRIPT_DIR"
@@ -199,6 +233,9 @@ echo "  destination: $DEST"
 echo "  backup root: $BACKUP_ROOT"
 if [[ "$DRY_RUN" -eq 1 ]]; then
   echo "  mode: dry-run"
+fi
+if [[ "$INSTALL_DOC" -eq 0 ]]; then
+  echo "  help file: skipped (--no-doc)"
 fi
 
 backed_up=0
@@ -245,6 +282,15 @@ for entry in "${FILES[@]}"; do
     echo "Installed: $src -> $dst"
   fi
 done
+
+if [[ "$INSTALL_DOC" -eq 1 ]]; then
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "Would run :helptags $DEST/doc"
+  else
+    run_helptags "$DEST/doc"
+    echo "Generated help tags: $DEST/doc/tags"
+  fi
+fi
 
 if [[ "$DRY_RUN" -eq 1 ]]; then
   echo "Dry run complete. No files were changed."
