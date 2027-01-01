@@ -186,7 +186,9 @@ Set `g:plsql_fold` (see [Options](#options)) to turn on syntax folding for proce
 
 ### SQL*Plus syntax coverage
 
-The syntax file highlights a subset of SQL*Plus. Matching is case insensitive. Commands below are the `plsqlSqlPlus*` rules in `syntax/plsql.vim`. A trailing backslash continues the command or `REM` comment onto the next line.
+The syntax file highlights a subset of SQL\*Plus. Keep in mind that the main reason for taking up SQL\*Plus syntax was to prevent corruption of highlighting in SQL and PL/SQL, so the coverage of SQL\*Plus is far from complete. The maintainer has no plans to go further down that rabbit hole, but if you send a PR, I'll gladly take a look.
+
+Matching is case insensitive. Commands below are the `plsqlSqlPlus*` rules in `syntax/plsql.vim`. A trailing backslash continues the command or `REM` comment onto the next line.
 
 | Construct | What is highlighted | Notes |
 | --- | --- | --- |
@@ -207,11 +209,11 @@ Known limits:
 - The `REM` and named-command rules need a literal space after the command, or end of line. A tab after `PROMPT` or `REM` does not match. `SET` accepts any whitespace after `SET`.
 - Longer SQL*Plus spellings are not recognized: `REMARK`, `EXECUTE`, `COLUMN`. Other common commands such as `START`, `SPOOL`, `CONNECT`, and `!` host commands are not `plsqlSqlPlus*` groups.
 - `SET NULL =`, `SET COLSEP =`, and `SET &var ON` are misclassified. `NULL` and `COLSEP` look like assigned columns, and `&var` is not a documented setting name. Unknown settings such as `SET NOTASETTING ON` also stay SQL. New Oracle settings need adding to the list in `syntax/plsql.vim`.
-- If `g:plsql_legacy_sql_keywords` is set, `SET` uses the older column-0 exclusion rule from before the variable list (no leading whitespace). In that mode the `plsqlSQLKeyword` definitions override the SQL*Plus `SET` region, so `SET SERVEROUTPUT ON` highlights as ordinary SQL tokens. `WHENEVER` is also a legacy SQL keyword, so `WHENEVER SQLERROR EXIT` is not `plsqlSqlPlusCommand` in legacy mode. Other SQL*Plus commands, `@`/`@@`, `REM`, and substitution variables still highlight as above. See [Options](#options).
+- If `g:plsql_legacy_sql_keywords` is set to TRUE, `SET` uses the older column-0 exclusion rule from before the variable list (no leading whitespace). In that mode the `plsqlSQLKeyword` definitions override the SQL*Plus `SET` region, so `SET SERVEROUTPUT ON` highlights as ordinary SQL tokens. `WHENEVER` is also a legacy SQL keyword, so `WHENEVER SQLERROR EXIT` is not `plsqlSqlPlusCommand` in legacy mode. Other SQL*Plus commands, `@`/`@@`, `REM`, and substitution variables still highlight as above. See [Options](#options).
 
 ## lee.vim color file
 
-The colors file *lee.vim* is a Black background theme. It separates *Numbers* and *Boolean*, *Constant* (strings) and *Character* (double quoted identifiers), and folds *Repeat* and *Conditional* into *Statement*.
+The colors file *lee.vim* is a Black background theme. Unlike standard color files, it separates *Numbers* and *Boolean*, *Constant* (strings) and *Character* (double quoted identifiers), and folds *Repeat* and *Conditional* into *Statement*.
 
 The rationale for those choices, and screenshots with *lee.vim*, *elflord.vim*, and *ron.vim*, including the original syntax file and the legacy setting, are in [test/COLORS.md](test/COLORS.md).
 
